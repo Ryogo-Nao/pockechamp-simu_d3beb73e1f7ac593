@@ -1,0 +1,317 @@
+/* ダメージ計算の画面。スマホでは縦1列、広い画面では「攻撃側 | 技と条件 | 防御側」の3列。 */
+
+.damage-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.damage-columns {
+  display: grid;
+  gap: var(--gap);
+}
+
+.damage-middle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .damage-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* 入力欄を2列に並べる */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* チェックボックスの並び */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.check:has(input:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* たたんでおく部分 */
+.fold > summary,
+.result-details > summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding-top: 8px;
+}
+
+/* たたんだ中の能力ポイントは、外側のカードと二重の枠にならないようにする */
+.fold-body > .card {
+  padding: 0;
+  border: none;
+}
+
+/* ----- 結果 ----- */
+
+.result {
+  position: sticky;
+  /* スマホでは、下のタブのすぐ上に固定する */
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  margin: 0 calc(-1 * var(--main-pad-inline));
+  padding: 10px var(--main-pad-inline);
+  background: var(--bar);
+  color: var(--bar-ink);
+  box-shadow: 0 -4px 12px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (min-width: 800px) {
+  .result {
+    bottom: 0;
+    margin-inline: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+}
+
+.result-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+
+.result-damage {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-percent {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-ko {
+  font-weight: 700;
+  color: var(--bar-warn);
+}
+
+.result-stop {
+  font-weight: 600;
+}
+
+.result-details > summary {
+  color: inherit;
+  font-weight: 400;
+  min-height: 32px;
+}
+
+.result-body {
+  max-height: 40vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 6px;
+  font-size: 0.85rem;
+}
+
+.result-hit-title {
+  font-weight: 700;
+}
+
+.result-rolls {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.result-notes {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.8rem;
+  color: var(--bar-warn);
+}
+
+/* ----- 攻撃側・防御側・その他の箱。上の線の色で見分ける ----- */
+
+.combatant {
+  border-top: 4px solid var(--role-color, var(--line));
+}
+
+.combatant[data-role='attacker'] {
+  --role-color: var(--up);
+}
+
+.combatant[data-role='defender'] {
+  --role-color: var(--down);
+}
+
+.combatant[data-role='field'] {
+  --role-color: var(--ok);
+}
+
+.combatant-load {
+  width: auto;
+  max-width: 60%;
+  min-height: 36px;
+}
+
+/* ----- 計算に使う数値の行(能力・性格補正・ランク補正) ----- */
+
+.calc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.calc-label {
+  flex: none;
+  width: 5.2em;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.calc-value {
+  min-width: 2.6em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.calc-row > .stat-stepper {
+  margin-left: auto;
+}
+
+.calc-row > .segmented + .calc-sub,
+.calc-row > .stat-stepper + .calc-sub {
+  margin-left: 0;
+}
+
+/* 選択肢が多い行(天気・フィールド)は、見出しを上に、選択肢を下いっぱいに置く */
+.calc-row-wide {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.calc-row-wide > .calc-label {
+  width: auto;
+}
+
+.stepper-output {
+  display: grid;
+  place-items: center;
+}
+
+.conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.conditions-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ----- 登場時のダメージ(ステルスロック、まきびし) ----- */
+
+.hazard-spikes {
+  grid-column: 1 / -1; /* 行の幅いっぱいを使う(「まきびし」が折り返さないように) */
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.hazard-result {
+  grid-column: 1 / -1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 0.9rem;
+}
+
+/* ----- タイプの変更 ----- */
+
+/* タイプの表示そのものをボタンにする(タップで変更欄が開く) */
+.type-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 6px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.type-button-hint {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.type-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}

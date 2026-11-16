@@ -1,0 +1,53 @@
+# GitHub Pages に公開するための手順書(ワークフロー)。
+#
+# main ブランチに変更が入るたびに、自動で動く。Actions タブから手動で実行することもできる。
+# 使うには、最初に1回だけ、Settings → Pages で Source を「GitHub Actions」にしておく。
+#
+# やること
+#   1. テストを実行する(失敗したら公開しない)
+#   2. アプリをビルドする
+#   3. GitHub Pages に公開する
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # 手動でも実行できる
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: テストしてビルドする
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
