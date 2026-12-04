@@ -22,7 +22,6 @@ export const UNSUPPORTED_ABILITY_IDS: ReadonlySet<string> = new Set([
   'analytic', // アナライズ: 最後に動いたか
   'stakeout', // はりこみ: 相手が交代してきたか
   'rivalry', // とうそうしん: 性別
-  'flashfire', // もらいび: ほのお技を受けたあとの強化(無効にする効果は対応済み)
   'plus', 'minus', // プラス・マイナス: 味方の特性
   'parentalbond', // おやこあい: 2回攻撃
   'merciless', // ひとでなし: どく状態の相手に必ず急所

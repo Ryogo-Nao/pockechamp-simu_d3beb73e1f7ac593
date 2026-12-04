@@ -43,6 +43,17 @@ const attackAbilityRule: ModifierRule = (s) => {
   return [];
 };
 
+/**
+ * もらいび(発動中): ほのお技の こうげき・とくこう が 1.5 倍。
+ * 特性そのものではなく「発動した状態」の効果なので、いまの特性を見ない
+ * (チャンピオンズでは、発動したあとメガシンカして特性が変わっても続く。
+ *  Pokémon Showdown の data/mods/champions/abilities.ts の flashfire)
+ */
+const flashFireRule: ModifierRule = (s) =>
+  s.conditions.flashFire && s.move.type === 'fire'
+    ? [mod('attack', 6144, `${s.data.abilities.get('flashfire')?.name ?? 'もらいび'}(発動中)`)]
+    : [];
+
 /** 防御側の特性で、相手の攻撃を下げるもの */
 const defenderAbilityOnAttackRule: ModifierRule = (s) => {
   const { move } = s;
@@ -103,6 +114,7 @@ const defenseAbilityRule: ModifierRule = (s) => {
 export const STAT_RULES: readonly ModifierRule[] = [
   hustleRule,
   attackAbilityRule,
+  flashFireRule,
   defenderAbilityOnAttackRule,
   attackItemRule,
   weatherDefenseRule,

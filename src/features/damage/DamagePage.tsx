@@ -107,6 +107,11 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
   const faintsOnEntry = hazardDamage.total > 0 && hpAfterHazards === 0;
   const defenderCombatant = { ...defenderBeforeHazards, currentHp: Math.max(1, hpAfterHazards) };
 
+  // もらいび のスイッチを出すか。メガシンカ前の特性が もらいび なら、メガシンカ後も出す
+  // (チャンピオンズでは、発動した強化がメガシンカ後も続くため)
+  const canFlashFire =
+    attacker.individual.abilityId === 'flashfire' || attackerCombatant.battler.form.abilityId === 'flashfire';
+
   // ----- 技の候補: 個体に覚えさせている技を先に、そのほかの覚える技をあとに並べる -----
   const attackerSpecies = requireSpecies(data, attacker.individual.speciesId);
   const toMoves = (ids: readonly (string | null)[]) =>
@@ -140,7 +145,13 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
           attacker: attackerCombatant,
           defender: defenderCombatant,
           move,
-          conditions: { ...conditions, isSpread: canSpread && state.spreadEnabled, hit: index + 1 },
+          conditions: {
+            ...conditions,
+            isSpread: canSpread && state.spreadEnabled,
+            hit: index + 1,
+            // スイッチが出ていない(もらいび を持たない)ときは、入れたままでも効かせない
+            flashFire: conditions.flashFire && canFlashFire,
+          },
           data,
         }),
       );
@@ -222,6 +233,7 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
         >
           {check('急所', conditions.isCritical, (value) => setConditions({ isCritical: value }))}
           {check('てだすけ', conditions.helpingHand, (value) => setConditions({ helpingHand: value }))}
+          {canFlashFire && check('もらいび発動', conditions.flashFire, (value) => setConditions({ flashFire: value }))}
         </CombatantPanel>
 
         <CombatantPanel

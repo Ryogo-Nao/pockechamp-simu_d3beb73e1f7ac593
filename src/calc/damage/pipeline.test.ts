@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { masterData } from '../../data/index.ts';
-import { changeNature } from '../../domain/editIndividual.ts';
+import { changeItem, changeNature } from '../../domain/editIndividual.ts';
 import { createIndividual, type Individual } from '../../domain/individual.ts';
 import { DEFAULT_CONDITIONS, makeCombatant, type DamageContext } from './context.ts';
 import { formatKo } from './ko.ts';
@@ -335,5 +335,34 @@ describe('チャンピオンズで効果が変わったもの', () => {
     expect(masterData.moves.get('freezedry')?.hasSecondary).toBeUndefined();
     // 比べるために、追加効果がある れいとうビーム は ちからずく の対象
     expect(masterData.moves.get('icebeam')?.hasSecondary).toBe(true);
+  });
+});
+
+describe('もらいび(発動中)', () => {
+  // ヘルガー(もらいび)の かえんほうしゃ → メタグロス
+  const houndoom = (itemId: string | null) => ({ ...createIndividual('houndoom', 'flashfire'), itemId });
+  const on = { ...DEFAULT_CONDITIONS, flashFire: true };
+  const fire = (individual: ReturnType<typeof houndoom>, gimmick: 'mega' | null, conditions = DEFAULT_CONDITIONS) =>
+    calcDamage(context('flamethrower', { attacker: makeCombatant(changeItem(individual, individual.itemId, masterData), gimmick, masterData), conditions }));
+
+  it('ほのお技の とくこう が 1.5 倍', () => {
+    const off = fire(houndoom(null), null);
+    const boosted = fire(houndoom(null), null, on);
+    expect(boosted.detail.attack).toBe(Math.floor((off.detail.attack * 6144 + 2047) / 4096));
+    expect(boosted.detail.modifiers.map((m) => m.label)).toContain('もらいび(発動中)');
+  });
+
+  it('メガシンカして特性が変わっても(メガヘルガーは サンパワー)、強化は続く', () => {
+    const megaOff = fire(houndoom('houndoominite'), 'mega');
+    const megaOn = fire(houndoom('houndoominite'), 'mega', on);
+    expect(makeCombatant(changeItem(houndoom(null), 'houndoominite', masterData), 'mega', masterData).battler.form.abilityId).toBe('solarpower');
+    expect(megaOn.detail.attack).toBe(Math.floor((megaOff.detail.attack * 6144 + 2047) / 4096));
+  });
+
+  it('ほのお以外の技には効かない', () => {
+    const attacker = makeCombatant(houndoom(null), null, masterData);
+    const off = calcDamage(context('darkpulse', { attacker }));
+    const onResult = calcDamage(context('darkpulse', { attacker, conditions: on }));
+    expect(onResult.detail.attack).toBe(off.detail.attack);
   });
 });

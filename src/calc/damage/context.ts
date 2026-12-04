@@ -71,6 +71,11 @@ export interface DamageConditions {
   auroraVeil: boolean;
   /** 攻撃側が「てだすけ」を受けているか */
   helpingHand: boolean;
+  /**
+   * 攻撃側の「もらいび」が発動しているか(ほのお技を受けて、ほのお技が 1.5 倍になっている状態)。
+   * チャンピオンズでは、この強化は交代しても、メガシンカして特性が変わっても消えない
+   */
+  flashFire: boolean;
   /** 連続技の何回目か(1から)。回数で威力が変わる技(トリプルアクセル)に使う */
   hit: number;
 }
@@ -85,6 +90,7 @@ export const DEFAULT_CONDITIONS: DamageConditions = {
   lightScreen: false,
   auroraVeil: false,
   helpingHand: false,
+  flashFire: false,
   hit: 1,
 };
 
