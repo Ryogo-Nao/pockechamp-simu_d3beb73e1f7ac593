@@ -5,17 +5,26 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  /* 見出しの帯は画面の上に固定するので、その高さぶん本文を下げる */
+  padding-top: var(--appbar-total);
 }
 
+/* 画面上部の見出しの帯。いつも画面のいちばん上に固定する。
+   ステータスバー(時計など)の裏まで帯の色を広げ、中身はステータスバーの下に置く */
 .app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: var(--appbar-total);
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  /* 画面上部の切り欠き(ノッチ)を避ける */
-  padding-top: calc(10px + env(safe-area-inset-top));
-  background: var(--accent);
-  color: var(--accent-ink);
+  padding: calc(var(--safe-top) + var(--top-extra)) max(16px, env(safe-area-inset-right, 0px)) 0
+    max(16px, env(safe-area-inset-left, 0px));
+  background: var(--header);
+  color: var(--header-ink);
 }
 
 .app-title {

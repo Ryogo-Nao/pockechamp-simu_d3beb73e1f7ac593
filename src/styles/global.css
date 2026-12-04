@@ -18,6 +18,8 @@
   --warn-soft: #fff4dc;
   --danger: #b3261e;
   --danger-ink: #ffffff;
+  --header: #3b4cca; /* 画面上部の見出しの帯 */
+  --header-ink: #ffffff;
   --bar: #26306b; /* 編集画面の上の帯 */
   --bar-ink: #ffffff;
   --bar-warn: #ffd27a;
@@ -30,6 +32,13 @@
   --nav-height: 56px;
   --main-pad-block: 12px; /* 本文の上下の余白 */
   --main-pad-inline: 16px; /* 本文の左右の余白 */
+
+  /* 画面上部の見出しの帯の高さ。
+     ホーム画面アプリ(PWA)では、ステータスバー(時計など)の下に帯の中身を置くので、その分を足す */
+  --appbar-h: 48px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --top-extra: 0px; /* ステータスバーと見出しの間の、追加の余白 */
+  --appbar-total: calc(var(--appbar-h) + var(--safe-top) + var(--top-extra));
 
   color-scheme: light;
   font-family:
@@ -59,6 +68,8 @@
     --warn-soft: #33290f;
     --danger: #ff9a92;
     --danger-ink: #2a0e0c;
+    --header: #2a3580;
+    --header-ink: #ffffff;
     --bar: #34407f;
     --bar-ink: #ffffff;
     --bar-warn: #ffd27a;
@@ -83,11 +94,29 @@
   --warn-soft: #33290f;
   --danger: #ff9a92;
   --danger-ink: #2a0e0c;
+  --header: #2a3580;
+  --header-ink: #ffffff;
   --bar: #34407f;
   --bar-ink: #ffffff;
   --bar-warn: #ffd27a;
   --shadow: rgba(0, 0, 0, 0.5);
   color-scheme: dark;
+}
+
+/* ホーム画面から開いたとき(PWA)だけ、ステータスバーの下に余白を足す。
+   見出しがステータスバーのぼかしにかからないようにするため。
+   余白の大きさは --top-extra で調整できる */
+@media (display-mode: standalone) {
+  :root {
+    --safe-top: max(env(safe-area-inset-top, 0px), 54px);
+    --top-extra: 14px;
+  }
+}
+
+/* 上と同じ。display-mode が使えない古い iPhone のための保険(main.tsx で standalone を付ける) */
+:root.standalone {
+  --safe-top: max(env(safe-area-inset-top, 0px), 54px);
+  --top-extra: 14px;
 }
 
 *,
@@ -96,8 +125,17 @@
   box-sizing: border-box;
 }
 
+/* iPhone は、ステータスバーの色をページのいちばん上の色から決める。
+   html の背景を見出しの色にしておき、本文の背景は body に付ける */
+html {
+  background: var(--header);
+  /* 内容が短い画面でも、下の固定タブがずれないようにする */
+  min-height: calc(100% + env(safe-area-inset-top, 0px));
+}
+
 body {
   margin: 0;
+  min-height: calc(100vh + env(safe-area-inset-top, 0px));
   background: var(--bg);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
@@ -321,7 +359,7 @@ textarea {
 
 .page-bar {
   position: sticky;
-  top: env(safe-area-inset-top, 0px);
+  top: var(--appbar-total); /* 画面上部の見出しの帯のすぐ下で止まる */
   z-index: 5;
   display: flex;
   align-items: center;

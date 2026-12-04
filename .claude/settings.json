@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "my-skills": {
+      "source": {
+        "source": "github",
+        "repo": "Ryogo-Nao/my-skills_4f63a1b76745f5e0e00884cd1c9b4944"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "my-skills@my-skills": true
+  }
+}
