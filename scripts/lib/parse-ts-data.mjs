@@ -86,6 +86,8 @@ function toValue(node) {
         const value = toValue(property.value);
         if (value !== SKIP) result[key] = value;
         else if (isFunction(property.value)) functionNames.push(key);
+        // 「onEnd: undefined」のように、本編の効果を消している項目も、効果の変更として控える
+        else if (property.value.type === 'Identifier' && property.value.name === 'undefined') functionNames.push(`${key}(削除)`);
       }
       // 「この項目は関数で決まる(=表の数値だけでは決まらない)」ことを後で調べられるようにする
       if (functionNames.length > 0) result[FUNCTION_NAMES] = functionNames;

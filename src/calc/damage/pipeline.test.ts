@@ -290,11 +290,14 @@ describe('新しいレギュレーション(手本の計算機がまだ対応し
     expect(calcDamage(context('earthquake', { defender: vest })).detail.defense).toBe(150); // 物理技には効かない
   });
 
-  it('どくぼうそう: どく のとき物理技の威力が 1.5 倍(ザングース の きりさく 80 → 120。チャンピオンズでは きりさく の威力が 80)', () => {
+  it('どくぼうそう: どく のとき物理技の威力が 2 倍(チャンピオンズでの変更。本編は 1.5 倍)。ザングース の きりさく 80 → 160', () => {
     const zangoose = createIndividual('zangoose', 'toxicboost');
     const poisoned = makeCombatant(zangoose, null, masterData, { status: 'psn' });
     const healthy = makeCombatant(zangoose, null, masterData);
-    expect(calcDamage(context('slash', { attacker: poisoned })).detail.power).toBe(120);
+    expect(calcDamage(context('slash', { attacker: poisoned })).detail.power).toBe(160);
+    // もうどく でも同じ。特殊技には効かない
+    expect(calcDamage(context('slash', { attacker: makeCombatant(zangoose, null, masterData, { status: 'tox' }) })).detail.power).toBe(160);
+    expect(calcDamage(context('flamethrower', { attacker: poisoned })).detail.power).toBe(90);
     expect(calcDamage(context('slash', { attacker: healthy })).detail.power).toBe(80);
   });
 
@@ -324,5 +327,13 @@ describe('新しいレギュレーション(手本の計算機がまだ対応し
     expect(calcDamage(context('crushgrip', { attacker: regigigas })).detail.power).toBe(120);
     const damaged = makeCombatant(metagross(), null, masterData, { currentHp: 1 });
     expect(calcDamage(context('crushgrip', { attacker: regigigas, defender: damaged })).detail.power).toBe(1);
+  });
+});
+
+describe('チャンピオンズで効果が変わったもの', () => {
+  it('フリーズドライ: 追加効果が無いので、ちからずく で強くならない', () => {
+    expect(masterData.moves.get('freezedry')?.hasSecondary).toBeUndefined();
+    // 比べるために、追加効果がある れいとうビーム は ちからずく の対象
+    expect(masterData.moves.get('icebeam')?.hasSecondary).toBe(true);
   });
 });

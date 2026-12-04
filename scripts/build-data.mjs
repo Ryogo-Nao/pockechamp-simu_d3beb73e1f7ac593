@@ -101,12 +101,52 @@ function applyMod(base, mod) {
   for (const [id, patch] of Object.entries(mod)) {
     if (patch.inherit) {
       const functions = [...(base[id]?.[FUNCTION_NAMES] ?? []), ...(patch[FUNCTION_NAMES] ?? [])];
-      result[id] = { ...base[id], ...patch, [FUNCTION_NAMES]: functions };
+      const merged = { ...base[id], ...patch, [FUNCTION_NAMES]: functions };
+      // 「secondary: undefined」のように、本編にある項目を消している変更は、ここで消す
+      // (例: チャンピオンズの フリーズドライ は追加効果が無い → ちからずく で強くならない)
+      for (const name of patch[FUNCTION_NAMES] ?? []) {
+        if (name.endsWith('(削除)')) delete merged[name.replace('(削除)', '')];
+      }
+      result[id] = merged;
     } else {
       result[id] = patch;
     }
   }
   return result;
+}
+
+// ---------------------------------------------------------------------------
+// チャンピオンズで「効果」が変わったものの点検
+//
+// 取り込めるのは、威力やタイプのような「数値」だけ。特性・持ち物・技の「効果」はプログラムで書かれていて、
+// このアプリでは src/calc/damage/rules/ に手で書いている。
+// 取得元で効果が変わっても自動では反映されないので、確認済みの一覧(reviewed-behavior-changes.json)と比べて、
+// 新しく変わったものがあれば知らせる。
+// ---------------------------------------------------------------------------
+/** 変更の中から、効果(関数)を書き換えている項目の名前を、入れ子の中まで探して集める */
+function changedBehaviors(patch, prefix = '') {
+  const names = (patch[FUNCTION_NAMES] ?? []).map((name) => prefix + name);
+  for (const [key, value] of Object.entries(patch)) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) names.push(...changedBehaviors(value, `${prefix}${key}.`));
+  }
+  return names;
+}
+
+const reviewed = JSON.parse(await readFile(path.join(ROOT, 'scripts', 'reviewed-behavior-changes.json'), 'utf8'));
+for (const [kind, table, label] of [
+  ['abilities', modAbilities, '特性'],
+  ['items', modItems, '持ち物'],
+  ['moves', modMoves, '技'],
+]) {
+  for (const [id, patch] of Object.entries(table)) {
+    const functions = changedBehaviors(patch);
+    if (functions.length === 0 || reviewed[kind]?.[id]) continue;
+    warn(
+      `チャンピオンズで効果が変わった${label} "${id}"(${functions.join(', ')})が未確認です。` +
+        `取得元の data/mods/champions/${kind}.ts を読み、ダメージ計算に関わるなら反映してから、` +
+        `scripts/reviewed-behavior-changes.json に書き足してください`,
+    );
+  }
 }
 
 const moves = applyMod(baseMoves, modMoves);

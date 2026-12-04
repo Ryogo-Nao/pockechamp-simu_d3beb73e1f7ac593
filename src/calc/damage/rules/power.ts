@@ -87,9 +87,11 @@ const abilityRule: ModifierRule = (s) => {
     result.push(mod('power', 5448, abilityName(s, aura)));
   }
 
-  // どくぼうそう: どく・もうどく のとき、物理技の威力が 1.5 倍
+  // どくぼうそう: どく・もうどく のとき、物理技の威力が上がる。
+  // 本編は 1.5 倍だが、チャンピオンズでは 2 倍に変わっている
+  // (Pokémon Showdown の data/mods/champions/abilities.ts の toxicboost: chainModify(2))
   if (a === 'toxicboost' && isOneOf(s.attacker.status, 'psn', 'tox') && move.category === 'physical') {
-    result.push(mod('power', 6144, abilityName(s, a)));
+    result.push(mod('power', 8192, abilityName(s, a)));
   }
 
   if (
