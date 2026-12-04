@@ -28,7 +28,12 @@ export const UNSUPPORTED_ABILITY_IDS: ReadonlySet<string> = new Set([
   'merciless', // ひとでなし: どく状態の相手に必ず急所
   'steelyspirit', // はがねのせいしん: 味方からの強化(自分の技は対応済み)
   'friendguard', 'battery', 'powerspot', // 味方からの効果
-  'neuroforce', 'tintedlens', 'stancechange', 'electromorphosis', 'windpower', 'toxicboost', 'flareboost',
-  'slowstart', 'defeatist', 'gorillatactics', 'transistor', 'dragonsmaw', 'rockypayload', 'orichalcumpulse',
+  'neuroforce', 'tintedlens', 'stancechange', 'electromorphosis', 'windpower', 'flareboost',
+  'slowstart', // スロースタート: 場に出てから5ターンの間だけ、こうげき が半分
+  'commander', // しれいとう: シャリタツが味方の口に入る(ダブル)
+  'colorchange', // へんしょく: 受けた技のタイプに変わる(タイプの変更で指定できる)
+  'download', // ダウンロード: 相手の能力で、こうげき か とくこう が上がる(ランクで指定する)
+  'specialorder', // メガシャリタツの特性: 場に出たとき とくこう が上がる(ランクで指定する)
+  'defeatist', 'gorillatactics', 'rockypayload', 'orichalcumpulse',
   'hadronengine', 'icescales', 'shadowshield', 'prismarmor', 'wonderguard', 'normalize', 'galvanize',
 ]);

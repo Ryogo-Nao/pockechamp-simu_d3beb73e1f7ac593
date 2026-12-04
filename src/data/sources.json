@@ -1,12 +1,12 @@
 {
   "_readme": "このフォルダの JSON の出典。npm run data:build が自動で書き出します。手で編集しないでください。",
-  "generatedOn": "2026-11-16",
+  "generatedOn": "2026-12-04",
   "sources": [
     {
       "id": "showdown",
       "name": "Pokémon Showdown",
       "url": "https://github.com/smogon/pokemon-showdown",
-      "commit": "41ba4797f8bffa503111fb42dc1d66d8cdb8405c",
+      "commit": "992df22beea6b6338e2a3f939b4e1f00c7625109",
       "license": "MIT",
       "copyright": "Copyright (c) 2011-2026 Guangcong Luo and other contributors",
       "usedFor": "種族値・タイプ・特性・覚える技・技の性能・持ち物(チャンピオンズ用の変更を含む)"
@@ -15,19 +15,18 @@
       "id": "pokeapi",
       "name": "PokéAPI",
       "url": "https://github.com/PokeAPI/pokeapi",
-      "commit": "e4f981e5cb03c1fe33d436b1ee8e1197fbb0af84",
+      "commit": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
       "license": "BSD-3-Clause",
       "copyright": "Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors",
       "usedFor": "日本語名(ポケモン・技・特性・持ち物・タイプ・性格)"
     }
   ],
-  "counts": { "pokemon": 263, "megaForms": 82, "moves": 510, "abilities": 215, "items": 166 },
+  "counts": { "pokemon": 287, "megaForms": 87, "moves": 520, "abilities": 228, "items": 178 },
   "warnings": [
     "greninja: 特別な特性 \"Battle Bond\" は入れていません(使える場合は確認のうえ追加してください)",
     "フォルムの日本語名が取得元にありません: pokemon \"squawkabillywhite\" (Squawkabilly-White)。英語名のまま入れました",
     "フォルムの日本語名が取得元にありません: pokemon \"squawkabillyyellow\" (Squawkabilly-Yellow)。英語名のまま入れました",
-    "日本語名が取得元にありません: abilities \"auraguard\" (Aura Guard)。英語名のまま入れました",
-    "日本語名が取得元にありません: abilities \"eelevate\" (Eelevate)。英語名のまま入れました",
-    "日本語名が取得元にありません: abilities \"firemane\" (Fire Mane)。英語名のまま入れました"
+    "特性 \"specialorder\" は取得元のデータではチャンピオンズで使えない扱いです",
+    "日本語名が取得元にありません: abilities \"specialorder\" (Special Order)。英語名のまま入れました"
   ]
 }

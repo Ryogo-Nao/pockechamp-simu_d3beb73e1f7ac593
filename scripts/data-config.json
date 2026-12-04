@@ -13,7 +13,7 @@
     "showdown": {
       "name": "Pokémon Showdown",
       "repo": "smogon/pokemon-showdown",
-      "commit": "41ba4797f8bffa503111fb42dc1d66d8cdb8405c",
+      "commit": "992df22beea6b6338e2a3f939b4e1f00c7625109",
       "license": "MIT",
       "copyright": "Copyright (c) 2011-2026 Guangcong Luo and other contributors",
       "usedFor": "種族値・タイプ・特性・覚える技・技の性能・持ち物(チャンピオンズ用の変更を含む)"
@@ -21,7 +21,7 @@
     "pokeapi": {
       "name": "PokéAPI",
       "repo": "PokeAPI/pokeapi",
-      "commit": "e4f981e5cb03c1fe33d436b1ee8e1197fbb0af84",
+      "commit": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
       "license": "BSD-3-Clause",
       "copyright": "Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors",
       "usedFor": "日本語名(ポケモン・技・特性・持ち物・タイプ・性格)"

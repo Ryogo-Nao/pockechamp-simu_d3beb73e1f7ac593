@@ -121,10 +121,10 @@
       "brickbreak", "brutalswing", "bugbite", "bugbuzz", "crosspoison", "doubleedge", "doublehit",
       "drillrun", "dualwingbeat", "electroweb", "endeavor", "endure", "facade", "fellstinger",
       "focusenergy", "gigadrain", "gigaimpact", "hyperbeam", "irondefense", "knockoff", "lunge",
-      "payback", "pinmissile", "poisonjab", "pollenpuff", "pounce", "protect", "rest", "round",
-      "screech", "skittersmack", "sleeptalk", "sludgebomb", "snore", "solarbeam", "stringshot",
-      "substitute", "sunnyday", "swordsdance", "thief", "throatchop", "toxic", "toxicspikes",
-      "uturn", "venoshock", "xscissor"
+      "payback", "pinmissile", "poisonjab", "pollenpuff", "pounce", "protect", "rest", "roost",
+      "round", "screech", "skittersmack", "sleeptalk", "sludgebomb", "snore", "solarbeam",
+      "stringshot", "substitute", "sunnyday", "swordsdance", "thief", "throatchop", "toxic",
+      "toxicspikes", "uturn", "venoshock", "xscissor"
     ],
     "megaForms": [
       {
@@ -498,10 +498,10 @@
       "fling", "focusblast", "foulplay", "futuresight", "gigaimpact", "grassknot", "guardsplit",
       "guardswap", "hyperbeam", "icepunch", "imprison", "irontail", "lightscreen", "magicroom",
       "megakick", "nastyplot", "powerswap", "protect", "psychic", "psychicterrain", "psychocut",
-      "psyshock", "raindance", "recover", "reflect", "rest", "roleplay", "round", "safeguard",
-      "shadowball", "skillswap", "sleeptalk", "snore", "speedswap", "storedpower", "substitute",
-      "sunnyday", "taunt", "thief", "thunderpunch", "thunderwave", "triattack", "trick", "trickroom",
-      "wonderroom", "zenheadbutt"
+      "psychup", "psyshock", "raindance", "recover", "reflect", "rest", "roleplay", "round",
+      "safeguard", "shadowball", "skillswap", "sleeptalk", "snore", "speedswap", "storedpower",
+      "substitute", "sunnyday", "taunt", "thief", "thunderpunch", "thunderwave", "triattack",
+      "trick", "trickroom", "wonderroom", "zenheadbutt"
     ],
     "megaForms": [
       {
@@ -729,10 +729,10 @@
       "doubleedge", "endure", "expandingforce", "facade", "flashcannon", "flipturn", "gigaimpact",
       "grassknot", "gravity", "gyroball", "hydropump", "hyperbeam", "icebeam", "icespinner",
       "icywind", "lightscreen", "liquidation", "meteorbeam", "minimize", "powergem", "protect",
-      "psychic", "psychocut", "psyshock", "raindance", "rapidspin", "recover", "reflect", "rest",
-      "round", "safeguard", "scald", "selfdestruct", "skillswap", "sleeptalk", "snore", "substitute",
-      "surf", "thunder", "thunderbolt", "thunderwave", "triattack", "trick", "trickroom",
-      "waterfall", "waterpulse", "whirlpool", "wonderroom", "zenheadbutt"
+      "psychic", "psychocut", "psychup", "psyshock", "raindance", "rapidspin", "recover", "reflect",
+      "rest", "round", "safeguard", "scald", "selfdestruct", "skillswap", "sleeptalk", "snore",
+      "substitute", "surf", "thunder", "thunderbolt", "thunderwave", "triattack", "trick",
+      "trickroom", "waterfall", "waterpulse", "whirlpool", "wonderroom", "zenheadbutt"
     ],
     "megaForms": [
       {
@@ -762,11 +762,11 @@
       "foulplay", "futuresight", "gigaimpact", "grassknot", "guardswap", "helpinghand", "hyperbeam",
       "hypnosis", "icepunch", "icywind", "irondefense", "lightscreen", "magicroom", "megakick",
       "mistyterrain", "mysticalfire", "nastyplot", "payback", "powersplit", "powerswap", "protect",
-      "psychic", "psychicterrain", "psyshock", "quickguard", "raindance", "recycle", "reflect",
-      "rest", "roleplay", "round", "safeguard", "shadowball", "skillswap", "sleeptalk", "snore",
-      "solarbeam", "storedpower", "substitute", "suckerpunch", "sunnyday", "taunt", "teeterdance",
-      "thief", "thunder", "thunderbolt", "thunderpunch", "thunderwave", "tickle", "torment", "trick",
-      "trickroom", "uproar", "wideguard", "wonderroom", "zenheadbutt"
+      "psychic", "psychicterrain", "psychup", "psyshock", "quickguard", "raindance", "recycle",
+      "reflect", "rest", "roleplay", "round", "safeguard", "shadowball", "skillswap", "sleeptalk",
+      "snore", "solarbeam", "storedpower", "substitute", "suckerpunch", "sunnyday", "taunt",
+      "teeterdance", "thief", "thunder", "thunderbolt", "thunderpunch", "thunderwave", "tickle",
+      "torment", "trick", "trickroom", "uproar", "wideguard", "wonderroom", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -935,10 +935,10 @@
       "bodyslam", "calmmind", "charm", "chillingwater", "copycat", "covet", "curse", "detect", "dig",
       "dive", "doubleedge", "endure", "facade", "faketears", "flail", "flipturn", "focusenergy",
       "gigaimpact", "haze", "helpinghand", "hydropump", "hyperbeam", "hypervoice", "icebeam",
-      "icywind", "irontail", "lastresort", "liquidation", "muddywater", "mudslap", "protect",
-      "quickattack", "raindance", "rest", "roar", "round", "scald", "shadowball", "sleeptalk",
-      "snore", "storedpower", "substitute", "sunnyday", "surf", "tickle", "trailblaze", "waterfall",
-      "waterpulse", "weatherball", "whirlpool", "wish", "yawn"
+      "icywind", "irontail", "lastresort", "liquidation", "muddywater", "mudslap", "playrough",
+      "protect", "quickattack", "raindance", "rest", "roar", "round", "scald", "shadowball",
+      "sleeptalk", "snore", "storedpower", "substitute", "sunnyday", "surf", "tickle", "trailblaze",
+      "waterfall", "waterpulse", "weatherball", "whirlpool", "wish", "yawn"
     ],
     "megaForms": []
   },
@@ -955,8 +955,8 @@
       "charge", "chargebeam", "charm", "copycat", "covet", "curse", "detect", "dig", "discharge",
       "doubleedge", "eerieimpulse", "electricterrain", "electroball", "electroweb", "endure",
       "facade", "faketears", "flail", "focusenergy", "gigaimpact", "helpinghand", "hyperbeam",
-      "hypervoice", "lastresort", "lightscreen", "metalsound", "mudslap", "pinmissile", "protect",
-      "quickattack", "raindance", "rest", "risingvoltage", "roar", "round", "shadowball",
+      "hypervoice", "lastresort", "lightscreen", "metalsound", "mudslap", "pinmissile", "playrough",
+      "protect", "quickattack", "raindance", "rest", "risingvoltage", "roar", "round", "shadowball",
       "sleeptalk", "snore", "storedpower", "substitute", "sunnyday", "thunder", "thunderbolt",
       "thunderfang", "thunderwave", "tickle", "trailblaze", "voltswitch", "weatherball",
       "wildcharge", "wish", "yawn"
@@ -976,8 +976,8 @@
       "calmmind", "charm", "copycat", "covet", "curse", "detect", "dig", "doubleedge", "endeavor",
       "endure", "facade", "faketears", "fireblast", "firefang", "firespin", "flail", "flamecharge",
       "flamethrower", "flareblitz", "focusenergy", "gigaimpact", "heatwave", "helpinghand",
-      "hyperbeam", "hypervoice", "lastresort", "lavaplume", "mudslap", "overheat", "protect",
-      "quickattack", "raindance", "rest", "roar", "round", "scaryface", "scorchingsands",
+      "hyperbeam", "hypervoice", "lastresort", "lavaplume", "mudslap", "overheat", "playrough",
+      "protect", "quickattack", "raindance", "rest", "roar", "round", "scaryface", "scorchingsands",
       "shadowball", "sleeptalk", "snore", "storedpower", "substitute", "sunnyday", "superpower",
       "temperflare", "tickle", "trailblaze", "weatherball", "willowisp", "wish", "yawn"
     ],
@@ -1291,12 +1291,12 @@
       "confuseray", "copycat", "covet", "curse", "dazzlinggleam", "detect", "dig", "doubleedge",
       "drainingkiss", "endure", "expandingforce", "facade", "faketears", "flail", "focusenergy",
       "futuresight", "gigaimpact", "grassknot", "gravity", "helpinghand", "hyperbeam", "hypervoice",
-      "imprison", "lastresort", "lightscreen", "magicroom", "morningsun", "mudslap", "powergem",
-      "powerswap", "protect", "psychic", "psychicfangs", "psychicnoise", "psychicterrain", "psychup",
-      "psyshock", "quickattack", "raindance", "reflect", "rest", "roar", "round", "safeguard",
-      "shadowball", "skillswap", "sleeptalk", "snore", "storedpower", "substitute", "sunnyday",
-      "thunderwave", "tickle", "trailblaze", "trick", "trickroom", "weatherball", "wish", "yawn",
-      "zenheadbutt"
+      "imprison", "lastresort", "lightscreen", "magicroom", "morningsun", "mudslap", "playrough",
+      "powergem", "powerswap", "protect", "psychic", "psychicfangs", "psychicnoise",
+      "psychicterrain", "psychup", "psyshock", "quickattack", "raindance", "reflect", "rest", "roar",
+      "round", "safeguard", "shadowball", "skillswap", "sleeptalk", "snore", "storedpower",
+      "substitute", "sunnyday", "thunderwave", "tickle", "trailblaze", "trick", "trickroom",
+      "weatherball", "wish", "yawn", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -1313,11 +1313,12 @@
       "charm", "confuseray", "copycat", "covet", "crunch", "curse", "darkpulse", "detect", "dig",
       "doubleedge", "endure", "facade", "faketears", "flail", "focusenergy", "foulplay",
       "gigaimpact", "guardswap", "helpinghand", "hyperbeam", "hypervoice", "lashout", "lastresort",
-      "lightscreen", "meanlook", "moonlight", "mudslap", "payback", "protect", "psychic", "psychup",
-      "quickattack", "raindance", "reflect", "rest", "roar", "round", "scaryface", "screech",
-      "shadowball", "skillswap", "sleeptalk", "snarl", "snore", "spite", "storedpower", "substitute",
-      "sunnyday", "swagger", "taunt", "thief", "throatchop", "thunderwave", "tickle", "torment",
-      "toxic", "trailblaze", "weatherball", "wish", "yawn"
+      "lightscreen", "meanlook", "moonlight", "mudslap", "payback", "playrough", "protect",
+      "psychic", "psychup", "quickattack", "raindance", "reflect", "rest", "roar", "round",
+      "scaryface", "screech", "shadowball", "skillswap", "sleeptalk", "snarl", "snore", "spite",
+      "storedpower", "substitute", "sunnyday", "swagger", "taunt", "thief", "throatchop",
+      "thunderwave", "tickle", "torment", "toxic", "trailblaze", "weatherball", "wish", "wonderroom",
+      "yawn"
     ],
     "megaForms": []
   },
@@ -1818,7 +1819,7 @@
       "fling", "focusblast", "foulplay", "gigaimpact", "grassknot", "guardswap", "helpinghand",
       "hyperbeam", "icebeam", "icefang", "icepunch", "icywind", "irondefense", "ironhead",
       "knockoff", "megakick", "mistyterrain", "payback", "playrough", "poisonfang", "protect",
-      "psychicfangs", "raindance", "rest", "rockslide", "rocktomb", "round", "sandstorm",
+      "psychicfangs", "psychup", "raindance", "rest", "rockslide", "rocktomb", "round", "sandstorm",
       "seismictoss", "shadowball", "sleeptalk", "sludgebomb", "snore", "solarbeam", "spitup",
       "stealthrock", "steelbeam", "stockpile", "stoneedge", "substitute", "suckerpunch", "sunnyday",
       "swagger", "swallow", "sweetscent", "swordsdance", "taunt", "thunderfang", "thunderpunch",
@@ -2043,6 +2044,54 @@
     "megaForms": []
   },
   {
+    "id": "grumpig",
+    "name": "ブーピッグ",
+    "nameEn": "Grumpig",
+    "types": ["psychic"],
+    "baseStats": { "hp": 80, "atk": 45, "def": 65, "spa": 90, "spd": 110, "spe": 80 },
+    "abilities": ["thickfat", "owntempo", "gluttony"],
+    "weightKg": 71.5,
+    "learnset": [
+      "allyswitch", "amnesia", "belch", "bodypress", "bodyslam", "bounce", "brickbreak", "bulldoze",
+      "calmmind", "chargebeam", "chillingwater", "confuseray", "dazzlinggleam", "dig", "drainpunch",
+      "earthpower", "encore", "endeavor", "endure", "energyball", "expandingforce", "extrasensory",
+      "facade", "firepunch", "flashcannon", "fling", "focusblast", "focuspunch", "futuresight",
+      "gigaimpact", "grassknot", "helpinghand", "hyperbeam", "hypervoice", "hypnosis", "icepunch",
+      "icywind", "imprison", "irontail", "lightscreen", "lowkick", "lowsweep", "lunge", "mirrorcoat",
+      "mudshot", "mudslap", "nastyplot", "nightshade", "payback", "powergem", "protect", "psychic",
+      "psychicnoise", "psychicterrain", "psychup", "psyshock", "raindance", "reflect", "rest",
+      "round", "seedbomb", "shadowball", "simplebeam", "skillswap", "sleeptalk", "snarl", "snore",
+      "snowscape", "stompingtantrum", "storedpower", "substitute", "sunnyday", "taunt",
+      "teeterdance", "thief", "thunderpunch", "thunderwave", "trailblaze", "trick", "trickroom",
+      "uproar", "whirlwind", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "flygon",
+    "name": "フライゴン",
+    "nameEn": "Flygon",
+    "types": ["ground", "dragon"],
+    "baseStats": { "hp": 80, "atk": 100, "def": 80, "spa": 80, "spd": 80, "spe": 100 },
+    "abilities": ["levitate"],
+    "weightKg": 82,
+    "learnset": [
+      "aerialace", "agility", "aircutter", "airslash", "alluringvoice", "attract", "bite",
+      "bodyslam", "boomburst", "breakingswipe", "brutalswing", "bugbite", "bugbuzz", "bulldoze",
+      "crunch", "dig", "doubleedge", "dracometeor", "dragoncheer", "dragonclaw", "dragondance",
+      "dragonpulse", "dragonrush", "dragontail", "dualwingbeat", "earthpower", "earthquake",
+      "endure", "facade", "feint", "fireblast", "firepunch", "firespin", "firstimpression",
+      "fissure", "flail", "flamethrower", "fly", "focusenergy", "gigadrain", "gigaimpact",
+      "heatwave", "helpinghand", "hyperbeam", "irontail", "megakick", "mudshot", "mudslap",
+      "outrage", "protect", "psychicnoise", "quickattack", "rest", "rockslide", "rocktomb", "roost",
+      "round", "sandstorm", "sandtomb", "scaleshot", "scorchingsands", "screech", "sleeptalk",
+      "snore", "solarbeam", "stealthrock", "steelwing", "stoneedge", "strugglebug", "substitute",
+      "sunnyday", "superpower", "tailwind", "throatchop", "thunderpunch", "uproar", "uturn",
+      "vacuumwave"
+    ],
+    "megaForms": []
+  },
+  {
     "id": "altaria",
     "name": "チルタリス",
     "nameEn": "Altaria",
@@ -2057,10 +2106,10 @@
       "dualwingbeat", "earthquake", "endeavor", "endure", "facade", "featherdance", "fireblast",
       "firespin", "flamethrower", "fly", "gigaimpact", "haze", "heatwave", "helpinghand",
       "hurricane", "hyperbeam", "hypervoice", "icebeam", "moonblast", "outrage", "perishsong",
-      "playrough", "pluck", "powerswap", "protect", "raindance", "rest", "roar", "roost", "round",
-      "safeguard", "sing", "skyattack", "sleeptalk", "snore", "snowscape", "solarbeam", "steelwing",
-      "substitute", "sunnyday", "tailwind", "thief", "trailblaze", "uproar", "weatherball",
-      "willowisp", "wonderroom"
+      "playrough", "pluck", "powerswap", "protect", "psychup", "raindance", "rest", "roar", "roost",
+      "round", "safeguard", "sing", "skyattack", "sleeptalk", "snore", "snowscape", "solarbeam",
+      "steelwing", "substitute", "sunnyday", "tailwind", "thief", "trailblaze", "uproar",
+      "weatherball", "willowisp", "wonderroom"
     ],
     "megaForms": [
       {
@@ -2074,6 +2123,52 @@
         "weightKg": 20.6
       }
     ]
+  },
+  {
+    "id": "zangoose",
+    "name": "ザングース",
+    "nameEn": "Zangoose",
+    "types": ["normal"],
+    "baseStats": { "hp": 73, "atk": 115, "def": 60, "spa": 60, "spd": 60, "spe": 90 },
+    "abilities": ["immunity", "toxicboost"],
+    "weightKg": 40.3,
+    "learnset": [
+      "aerialace", "agility", "aurasphere", "batonpass", "bellydrum", "blizzard", "bodyslam",
+      "brickbreak", "closecombat", "counter", "crushclaw", "curse", "detect", "dig", "disable",
+      "doubleedge", "doublehit", "endeavor", "endure", "facade", "fakeout", "feint", "finalgambit",
+      "fireblast", "firepunch", "flail", "flamethrower", "fling", "focusblast", "focuspunch",
+      "gigaimpact", "grassknot", "gunkshot", "helpinghand", "hyperbeam", "icebeam", "icepunch",
+      "icywind", "irontail", "knockoff", "lowkick", "lowsweep", "nightslash", "payback", "poisonjab",
+      "powertrip", "protect", "quickattack", "quickguard", "raindance", "rest", "reversal", "roar",
+      "rockslide", "rocktomb", "round", "seedbomb", "shadowball", "shadowclaw", "slash", "sleeptalk",
+      "snore", "solarbeam", "substitute", "sunnyday", "surf", "switcheroo", "swordsdance", "taunt",
+      "thief", "throatchop", "thunder", "thunderbolt", "thunderpunch", "thunderwave", "upperhand",
+      "xscissor", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "seviper",
+    "name": "ハブネーク",
+    "nameEn": "Seviper",
+    "types": ["poison"],
+    "baseStats": { "hp": 73, "atk": 100, "def": 60, "spa": 100, "spd": 60, "spe": 65 },
+    "abilities": ["shedskin", "infiltrator"],
+    "weightKg": 52.5,
+    "learnset": [
+      "acidspray", "assurance", "belch", "bite", "bodyslam", "breakingswipe", "brickbreak",
+      "brutalswing", "bulldoze", "coil", "crunch", "curse", "darkpulse", "dig", "doubleedge",
+      "earthquake", "endeavor", "endure", "facade", "feint", "finalgambit", "firefang",
+      "flamethrower", "gastroacid", "gigadrain", "gigaimpact", "glare", "gunkshot", "haze",
+      "helpinghand", "hyperbeam", "icefang", "ironhead", "irontail", "knockoff", "lashout",
+      "nightslash", "payback", "poisonfang", "poisonjab", "pounce", "powerwhip", "protect",
+      "psychicfangs", "raindance", "rest", "reversal", "round", "scaleshot", "scaryface", "screech",
+      "seedbomb", "skittersmack", "sleeptalk", "sludgebomb", "sludgewave", "snarl", "snore",
+      "spitup", "stockpile", "substitute", "sunnyday", "swagger", "swallow", "switcheroo",
+      "swordsdance", "taunt", "thief", "throatchop", "thunderfang", "toxic", "trailblaze",
+      "venoshock", "wrap", "xscissor", "zenheadbutt"
+    ],
+    "megaForms": []
   },
   {
     "id": "milotic",
@@ -2107,9 +2202,30 @@
     "learnset": [
       "amnesia", "attract", "avalanche", "blizzard", "bodyslam", "chillingwater", "cosmicpower",
       "endure", "energyball", "facade", "fireblast", "flamethrower", "futuresight", "guardswap",
-      "hex", "hurricane", "hydropump", "icebeam", "icywind", "protect", "raindance", "rest", "round",
-      "sandstorm", "scald", "shadowball", "sleeptalk", "snore", "snowscape", "solarbeam",
-      "substitute", "sunnyday", "thief", "thunder", "thunderbolt", "thunderwave", "weatherball"
+      "hex", "hurricane", "hydropump", "icebeam", "icywind", "protect", "psychup", "raindance",
+      "rest", "round", "sandstorm", "scald", "shadowball", "sleeptalk", "snore", "snowscape",
+      "solarbeam", "substitute", "sunnyday", "thief", "thunder", "thunderbolt", "thunderwave",
+      "weatherball"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "kecleon",
+    "name": "カクレオン",
+    "nameEn": "Kecleon",
+    "types": ["normal"],
+    "baseStats": { "hp": 60, "atk": 90, "def": 70, "spa": 60, "spd": 120, "spe": 40 },
+    "abilities": ["colorchange", "protean"],
+    "weightKg": 22,
+    "learnset": [
+      "aerialace", "ancientpower", "attract", "bind", "blizzard", "bodyslam", "brickbreak",
+      "chargebeam", "dig", "drainpunch", "endure", "facade", "fakeout", "feint", "fireblast",
+      "firepunch", "firstimpression", "flamethrower", "fling", "foulplay", "grassknot", "icebeam",
+      "icepunch", "icywind", "irontail", "knockoff", "lowkick", "megakick", "nastyplot", "powerwhip",
+      "protect", "raindance", "rest", "rockslide", "rocktomb", "round", "scaleshot", "screech",
+      "shadowball", "shadowclaw", "shadowsneak", "skillswap", "slash", "sleeptalk", "snore",
+      "solarbeam", "stealthrock", "substitute", "suckerpunch", "sunnyday", "thief", "thunder",
+      "thunderbolt", "thunderpunch", "thunderwave", "trick", "trickroom", "wonderroom"
     ],
     "megaForms": []
   },
@@ -2192,8 +2308,8 @@
       "detect", "doubleedge", "doubleteam", "endure", "facade", "feint", "fireblast", "flamethrower",
       "focusenergy", "foulplay", "futuresight", "gigaimpact", "hex", "hyperbeam", "icebeam",
       "icywind", "irontail", "knockoff", "meanlook", "megahorn", "nightslash", "payback",
-      "perishsong", "phantomforce", "playrough", "protect", "psychocut", "quickattack", "raindance",
-      "rest", "rockslide", "rocktomb", "round", "sandstorm", "shadowball", "shadowclaw",
+      "perishsong", "phantomforce", "playrough", "protect", "psychocut", "psychup", "quickattack",
+      "raindance", "rest", "rockslide", "rocktomb", "round", "sandstorm", "shadowball", "shadowclaw",
       "shadowsneak", "slash", "sleeptalk", "snarl", "snore", "stoneedge", "substitute",
       "suckerpunch", "sunnyday", "superpower", "swordsdance", "taunt", "thief", "throatchop",
       "thunder", "thunderbolt", "thunderwave", "trailblaze", "willowisp", "xscissor", "zenheadbutt"
@@ -2314,6 +2430,138 @@
         "baseStats": { "hp": 80, "atk": 145, "def": 150, "spa": 105, "spd": 110, "spe": 110 },
         "ability": "toughclaws",
         "weightKg": 942.9
+      }
+    ]
+  },
+  {
+    "id": "regirock",
+    "name": "レジロック",
+    "nameEn": "Regirock",
+    "types": ["rock"],
+    "baseStats": { "hp": 80, "atk": 100, "def": 200, "spa": 50, "spd": 100, "spe": 50 },
+    "abilities": ["clearbody", "sturdy"],
+    "weightKg": 230,
+    "learnset": [
+      "ancientpower", "bodypress", "bodyslam", "brickbreak", "bulldoze", "chargebeam", "counter",
+      "curse", "dig", "doubleedge", "drainpunch", "earthpower", "earthquake", "endure", "explosion",
+      "facade", "firepunch", "flashcannon", "fling", "focusblast", "focuspunch", "gigaimpact",
+      "gravity", "hammerarm", "hardpress", "heavyslam", "hyperbeam", "icepunch", "irondefense",
+      "ironhead", "lockon", "megakick", "meteorbeam", "powergem", "protect", "psychup", "rest",
+      "rockblast", "rockslide", "rocktomb", "round", "safeguard", "sandstorm", "sandtomb",
+      "selfdestruct", "sleeptalk", "smackdown", "snore", "stealthrock", "stompingtantrum",
+      "stoneedge", "substitute", "sunnyday", "superpower", "thunder", "thunderbolt", "thunderpunch",
+      "thunderwave", "zapcannon"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "regice",
+    "name": "レジアイス",
+    "nameEn": "Regice",
+    "types": ["ice"],
+    "baseStats": { "hp": 80, "atk": 50, "def": 100, "spa": 100, "spd": 200, "spe": 50 },
+    "abilities": ["clearbody", "icebody"],
+    "weightKg": 175,
+    "learnset": [
+      "amnesia", "ancientpower", "avalanche", "blizzard", "bodypress", "bodyslam", "brickbreak",
+      "bulldoze", "chargebeam", "curse", "earthquake", "endure", "explosion", "facade",
+      "flashcannon", "fling", "focusblast", "focuspunch", "gigaimpact", "gravity", "hammerarm",
+      "heavyslam", "hyperbeam", "icebeam", "icepunch", "icespinner", "iciclespear", "icywind",
+      "ironhead", "lockon", "megakick", "mirrorcoat", "protect", "psychup", "raindance", "rest",
+      "rockslide", "rocktomb", "round", "safeguard", "selfdestruct", "sleeptalk", "snore",
+      "snowscape", "stompingtantrum", "substitute", "superpower", "thunder", "thunderbolt",
+      "thunderpunch", "thunderwave", "zapcannon"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "registeel",
+    "name": "レジスチル",
+    "nameEn": "Registeel",
+    "types": ["steel"],
+    "baseStats": { "hp": 80, "atk": 75, "def": 150, "spa": 75, "spd": 150, "spe": 50 },
+    "abilities": ["clearbody", "lightmetal"],
+    "weightKg": 205,
+    "learnset": [
+      "amnesia", "ancientpower", "bodypress", "bodyslam", "brickbreak", "bulldoze", "chargebeam",
+      "curse", "doubleedge", "earthquake", "endure", "explosion", "facade", "flashcannon", "fling",
+      "focusblast", "focuspunch", "gigaimpact", "gravity", "hammerarm", "hardpress", "heavyslam",
+      "hyperbeam", "icepunch", "icespinner", "irondefense", "ironhead", "lockon", "megakick",
+      "metalburst", "metalsound", "meteorbeam", "protect", "psychup", "raindance", "rest",
+      "rockslide", "rocktomb", "round", "safeguard", "sandstorm", "sandtomb", "selfdestruct",
+      "shadowclaw", "sleeptalk", "snore", "stealthrock", "steelbeam", "steelroller",
+      "stompingtantrum", "substitute", "sunnyday", "superpower", "thunder", "thunderbolt",
+      "thunderpunch", "thunderwave", "zapcannon"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "latias",
+    "name": "ラティアス",
+    "nameEn": "Latias",
+    "types": ["dragon", "psychic"],
+    "baseStats": { "hp": 80, "atk": 80, "def": 90, "spa": 110, "spd": 130, "spe": 110 },
+    "abilities": ["levitate"],
+    "weightKg": 40,
+    "learnset": [
+      "aerialace", "agility", "aircutter", "airslash", "alluringvoice", "aurasphere", "batonpass",
+      "bodyslam", "breakingswipe", "bulldoze", "calmmind", "chargebeam", "charm", "chillingwater",
+      "dive", "doubleedge", "dracometeor", "dragoncheer", "dragonclaw", "dragondance", "dragonpulse",
+      "drainingkiss", "dualwingbeat", "earthquake", "endure", "energyball", "facade", "fly",
+      "futuresight", "gigaimpact", "grassknot", "guardsplit", "healingwish", "healpulse",
+      "helpinghand", "hyperbeam", "icebeam", "icywind", "lightscreen", "liquidation", "magicroom",
+      "mistball", "mysticalfire", "outrage", "protect", "psychic", "psychocut", "psychup",
+      "psyshock", "raindance", "recover", "reflect", "reflecttype", "rest", "roar", "round",
+      "safeguard", "sandstorm", "scaleshot", "shadowball", "shadowclaw", "sleeptalk", "snore",
+      "solarbeam", "steelwing", "storedpower", "substitute", "sunnyday", "surf", "tailwind",
+      "thunder", "thunderbolt", "thunderwave", "triattack", "trick", "waterfall", "waterpulse",
+      "weatherball", "whirlpool", "wish", "zenheadbutt"
+    ],
+    "megaForms": [
+      {
+        "id": "latiasmega",
+        "name": "メガラティアス",
+        "nameEn": "Latias-Mega",
+        "requiredItem": "latiasite",
+        "types": ["dragon", "psychic"],
+        "baseStats": { "hp": 80, "atk": 100, "def": 120, "spa": 140, "spd": 150, "spe": 110 },
+        "ability": "levitate",
+        "weightKg": 52
+      }
+    ]
+  },
+  {
+    "id": "latios",
+    "name": "ラティオス",
+    "nameEn": "Latios",
+    "types": ["dragon", "psychic"],
+    "baseStats": { "hp": 80, "atk": 90, "def": 80, "spa": 130, "spd": 110, "spe": 110 },
+    "abilities": ["levitate"],
+    "weightKg": 60,
+    "learnset": [
+      "aerialace", "agility", "aircutter", "airslash", "allyswitch", "aurasphere", "batonpass",
+      "bodyslam", "breakingswipe", "bulldoze", "calmmind", "chargebeam", "chillingwater", "dive",
+      "doubleedge", "dracometeor", "dragoncheer", "dragonclaw", "dragondance", "dragonpulse",
+      "dualwingbeat", "earthquake", "endure", "energyball", "facade", "flipturn", "fly",
+      "futuresight", "gigaimpact", "grassknot", "healpulse", "helpinghand", "hyperbeam", "icebeam",
+      "icywind", "lightscreen", "liquidation", "lusterpurge", "memento", "mysticalfire", "outrage",
+      "powersplit", "protect", "psychic", "psychicnoise", "psychocut", "psychup", "psyshock",
+      "raindance", "recover", "reflect", "rest", "roar", "round", "safeguard", "sandstorm",
+      "scaleshot", "shadowball", "shadowclaw", "simplebeam", "sleeptalk", "snore", "solarbeam",
+      "steelwing", "storedpower", "substitute", "sunnyday", "surf", "tailwind", "thunder",
+      "thunderbolt", "thunderwave", "triattack", "trick", "waterfall", "waterpulse", "weatherball",
+      "wish", "wonderroom", "zenheadbutt"
+    ],
+    "megaForms": [
+      {
+        "id": "latiosmega",
+        "name": "メガラティオス",
+        "nameEn": "Latios-Mega",
+        "requiredItem": "latiosite",
+        "types": ["dragon", "psychic"],
+        "baseStats": { "hp": 80, "atk": 130, "def": 100, "spa": 160, "spd": 120, "spe": 110 },
+        "ability": "levitate",
+        "weightKg": 70
       }
     ]
   },
@@ -2448,11 +2696,11 @@
       "attract", "bodyslam", "bulletseed", "charm", "cottonspore", "dazzlinggleam", "endure",
       "energyball", "extrasensory", "facade", "gigadrain", "gigaimpact", "grassknot", "grassyglide",
       "grassyterrain", "growth", "hyperbeam", "ingrain", "leafstorm", "leechseed", "lifedew",
-      "petalblizzard", "petaldance", "pinmissile", "poisonjab", "powerwhip", "protect", "raindance",
-      "rest", "round", "seedbomb", "shadowball", "sleeppowder", "sleeptalk", "sludgebomb", "snore",
-      "solarbeam", "spikes", "stunspore", "substitute", "sunnyday", "sweetscent", "swordsdance",
-      "synthesis", "toxic", "toxicspikes", "trailblaze", "uproar", "venoshock", "weatherball",
-      "worryseed"
+      "petalblizzard", "petaldance", "pinmissile", "poisonjab", "powerwhip", "protect", "psychup",
+      "raindance", "rest", "round", "seedbomb", "shadowball", "sleeppowder", "sleeptalk",
+      "sludgebomb", "snore", "solarbeam", "spikes", "stunspore", "substitute", "sunnyday",
+      "sweetscent", "swordsdance", "synthesis", "toxic", "toxicspikes", "trailblaze", "uproar",
+      "venoshock", "weatherball", "worryseed"
     ],
     "megaForms": []
   },
@@ -2548,10 +2796,10 @@
       "destinybond", "disable", "endure", "facade", "foulplay", "gigaimpact", "helpinghand", "hex",
       "hyperbeam", "hypnosis", "icywind", "imprison", "lashout", "memento", "nastyplot",
       "nightshade", "painsplit", "payback", "phantomforce", "poltergeist", "protect", "psychic",
-      "psyshock", "raindance", "rest", "rocktomb", "round", "scaryface", "shadowball", "shadowsneak",
-      "skillswap", "sleeptalk", "snarl", "snore", "spite", "storedpower", "substitute",
-      "suckerpunch", "sunnyday", "taunt", "thief", "toxic", "trick", "trickroom", "uproar",
-      "willowisp", "wonderroom"
+      "psychup", "psyshock", "raindance", "rest", "rocktomb", "round", "scaryface", "shadowball",
+      "shadowsneak", "skillswap", "sleeptalk", "snarl", "snore", "spite", "storedpower",
+      "substitute", "suckerpunch", "sunnyday", "taunt", "thief", "toxic", "trick", "trickroom",
+      "uproar", "willowisp", "wonderroom"
     ],
     "megaForms": []
   },
@@ -2733,10 +2981,10 @@
       "foulplay", "gigaimpact", "helpinghand", "hyperbeam", "icebeam", "icepunch", "iceshard",
       "icespinner", "iciclecrash", "iciclespear", "icywind", "knockoff", "lashout", "lowkick",
       "lowsweep", "megakick", "nastyplot", "nightslash", "payback", "poisonjab", "protect",
-      "psychocut", "quickattack", "raindance", "reflect", "rest", "reversal", "round", "scaryface",
-      "screech", "shadowball", "shadowclaw", "slash", "sleeptalk", "snarl", "snore", "snowscape",
-      "spite", "substitute", "sunnyday", "surf", "swordsdance", "taunt", "thief", "throatchop",
-      "trailblaze", "tripleaxel", "upperhand", "waterpulse", "xscissor"
+      "psychocut", "psychup", "quickattack", "raindance", "reflect", "rest", "reversal", "round",
+      "scaryface", "screech", "shadowball", "shadowclaw", "slash", "sleeptalk", "snarl", "snore",
+      "snowscape", "spite", "substitute", "sunnyday", "surf", "swordsdance", "taunt", "thief",
+      "throatchop", "trailblaze", "tripleaxel", "upperhand", "waterpulse", "xscissor"
     ],
     "megaForms": []
   },
@@ -2778,10 +3026,10 @@
       "calmmind", "charm", "copycat", "covet", "curse", "detect", "dig", "doubleedge", "endure",
       "energyball", "facade", "faketears", "flail", "focusenergy", "gigadrain", "gigaimpact",
       "grassknot", "grassyglide", "helpinghand", "hyperbeam", "hypervoice", "knockoff", "lastresort",
-      "leafblade", "leafstorm", "leechseed", "mudshot", "mudslap", "protect", "quickattack",
-      "raindance", "rest", "roar", "round", "seedbomb", "shadowball", "sleeptalk", "snore",
-      "solarbeam", "solarblade", "storedpower", "substitute", "sunnyday", "swordsdance", "synthesis",
-      "tickle", "trailblaze", "weatherball", "wish", "xscissor", "yawn"
+      "leafblade", "leafstorm", "leechseed", "mudshot", "mudslap", "playrough", "protect",
+      "quickattack", "raindance", "rest", "roar", "round", "seedbomb", "shadowball", "sleeptalk",
+      "snore", "solarbeam", "solarblade", "storedpower", "substitute", "sunnyday", "swordsdance",
+      "synthesis", "tickle", "trailblaze", "weatherball", "wish", "xscissor", "yawn"
     ],
     "megaForms": []
   },
@@ -2799,9 +3047,9 @@
       "doubleedge", "endure", "facade", "faketears", "flail", "focusenergy", "freezedry",
       "frostbreath", "gigaimpact", "gravity", "haze", "helpinghand", "hyperbeam", "hypervoice",
       "icebeam", "icefang", "iceshard", "iciclespear", "icywind", "lastresort", "mirrorcoat",
-      "mudshot", "mudslap", "protect", "quickattack", "raindance", "rest", "roar", "round",
-      "shadowball", "sleeptalk", "snore", "snowscape", "storedpower", "substitute", "sunnyday",
-      "tickle", "trailblaze", "tripleaxel", "waterpulse", "weatherball", "wish", "yawn"
+      "mudshot", "mudslap", "playrough", "protect", "quickattack", "raindance", "rest", "roar",
+      "round", "shadowball", "sleeptalk", "snore", "snowscape", "storedpower", "substitute",
+      "sunnyday", "tickle", "trailblaze", "tripleaxel", "waterpulse", "weatherball", "wish", "yawn"
     ],
     "megaForms": []
   },
@@ -2846,6 +3094,26 @@
       "rocktomb", "round", "sandstorm", "sandtomb", "scaryface", "sleeptalk", "smackdown", "snore",
       "snowscape", "stealthrock", "stompingtantrum", "stoneedge", "substitute", "superpower",
       "thrash", "throatchop", "trailblaze"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "porygonz",
+    "name": "ポリゴンＺ",
+    "nameEn": "Porygon-Z",
+    "types": ["normal"],
+    "baseStats": { "hp": 85, "atk": 80, "def": 70, "spa": 135, "spd": 75, "spe": 90 },
+    "abilities": ["adaptability", "download", "analytic"],
+    "weightKg": 34,
+    "learnset": [
+      "agility", "blizzard", "charge", "chargebeam", "confuseray", "conversion", "conversion2",
+      "darkpulse", "discharge", "doubleedge", "eerieimpulse", "electroweb", "endure", "facade",
+      "foulplay", "gigaimpact", "gravity", "guardswap", "hyperbeam", "icebeam", "icywind",
+      "irontail", "lockon", "magnetrise", "metalsound", "nastyplot", "powerswap", "protect",
+      "psychic", "psyshock", "raindance", "recover", "recycle", "rest", "round", "selfdestruct",
+      "shadowball", "sleeptalk", "snore", "solarbeam", "speedswap", "substitute", "sunnyday",
+      "thief", "thunder", "thunderbolt", "thunderwave", "triattack", "trick", "trickroom", "uproar",
+      "voltswitch", "wonderroom", "zapcannon", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -2932,9 +3200,9 @@
       "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam", "eerieimpulse",
       "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay", "helpinghand",
       "hex", "hypervoice", "lightscreen", "nastyplot", "nightshade", "painsplit", "poltergeist",
-      "protect", "raindance", "reflect", "rest", "risingvoltage", "round", "shadowball", "sleeptalk",
-      "snore", "spite", "storedpower", "substitute", "sunnyday", "thief", "thunder", "thunderbolt",
-      "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
+      "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round", "shadowball",
+      "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief", "thunder",
+      "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
     ],
     "megaForms": []
   },
@@ -2950,7 +3218,7 @@
       "airslash", "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam",
       "eerieimpulse", "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay",
       "helpinghand", "hex", "hypervoice", "lightscreen", "nastyplot", "nightshade", "painsplit",
-      "poltergeist", "protect", "raindance", "reflect", "rest", "risingvoltage", "round",
+      "poltergeist", "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round",
       "shadowball", "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief",
       "thunder", "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
     ],
@@ -2968,7 +3236,7 @@
       "blizzard", "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam",
       "eerieimpulse", "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay",
       "helpinghand", "hex", "hypervoice", "lightscreen", "nastyplot", "nightshade", "painsplit",
-      "poltergeist", "protect", "raindance", "reflect", "rest", "risingvoltage", "round",
+      "poltergeist", "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round",
       "shadowball", "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief",
       "thunder", "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
     ],
@@ -2986,7 +3254,7 @@
       "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam", "eerieimpulse",
       "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay", "helpinghand",
       "hex", "hypervoice", "lightscreen", "nastyplot", "nightshade", "overheat", "painsplit",
-      "poltergeist", "protect", "raindance", "reflect", "rest", "risingvoltage", "round",
+      "poltergeist", "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round",
       "shadowball", "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief",
       "thunder", "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
     ],
@@ -3004,7 +3272,7 @@
       "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam", "eerieimpulse",
       "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay", "helpinghand",
       "hex", "hypervoice", "leafstorm", "lightscreen", "nastyplot", "nightshade", "painsplit",
-      "poltergeist", "protect", "raindance", "reflect", "rest", "risingvoltage", "round",
+      "poltergeist", "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round",
       "shadowball", "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief",
       "thunder", "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
     ],
@@ -3022,9 +3290,61 @@
       "charge", "chargebeam", "confuseray", "darkpulse", "discharge", "doubleteam", "eerieimpulse",
       "electricterrain", "electroball", "electroweb", "endure", "facade", "foulplay", "helpinghand",
       "hex", "hydropump", "hypervoice", "lightscreen", "nastyplot", "nightshade", "painsplit",
-      "poltergeist", "protect", "raindance", "reflect", "rest", "risingvoltage", "round",
+      "poltergeist", "protect", "psychup", "raindance", "reflect", "rest", "risingvoltage", "round",
       "shadowball", "sleeptalk", "snore", "spite", "storedpower", "substitute", "sunnyday", "thief",
       "thunder", "thunderbolt", "thunderwave", "trick", "uproar", "voltswitch", "willowisp"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "heatran",
+    "name": "ヒードラン",
+    "nameEn": "Heatran",
+    "types": ["fire", "steel"],
+    "baseStats": { "hp": 91, "atk": 90, "def": 106, "spa": 130, "spd": 106, "spe": 77 },
+    "abilities": ["flashfire", "flamebody"],
+    "weightKg": 430,
+    "learnset": [
+      "ancientpower", "bodypress", "bodyslam", "bulldoze", "burningjealousy", "crunch", "darkpulse",
+      "dig", "dragonpulse", "earthpower", "earthquake", "endure", "facade", "fireblast", "firefang",
+      "firespin", "flamecharge", "flamethrower", "flareblitz", "flashcannon", "gigaimpact",
+      "hardpress", "heatcrash", "heatwave", "heavyslam", "hyperbeam", "irondefense", "ironhead",
+      "lavaplume", "lunge", "magmastorm", "metalsound", "overheat", "payback", "pounce", "powergem",
+      "protect", "rest", "rockblast", "rockslide", "rocktomb", "round", "sandstorm", "scaryface",
+      "scorchingsands", "selfdestruct", "sleeptalk", "snore", "solarbeam", "stealthrock",
+      "steelbeam", "stompingtantrum", "stoneedge", "substitute", "sunnyday", "taunt", "uproar",
+      "willowisp"
+    ],
+    "megaForms": [
+      {
+        "id": "heatranmega",
+        "name": "メガヒードラン",
+        "nameEn": "Heatran-Mega",
+        "requiredItem": "heatranite",
+        "types": ["fire", "steel"],
+        "baseStats": { "hp": 91, "atk": 120, "def": 106, "spa": 175, "spd": 141, "spe": 67 },
+        "ability": "watercompaction",
+        "weightKg": 570
+      }
+    ]
+  },
+  {
+    "id": "regigigas",
+    "name": "レジギガス",
+    "nameEn": "Regigigas",
+    "types": ["normal"],
+    "baseStats": { "hp": 110, "atk": 160, "def": 110, "spa": 80, "spd": 110, "spe": 100 },
+    "abilities": ["slowstart"],
+    "weightKg": 420,
+    "learnset": [
+      "avalanche", "bodypress", "bodyslam", "brickbreak", "bulldoze", "confuseray", "crushgrip",
+      "darkestlariat", "doubleedge", "drainpunch", "earthpower", "earthquake", "endure", "facade",
+      "firepunch", "fling", "focusblast", "focuspunch", "gigaimpact", "gravity", "hammerarm",
+      "hardpress", "heatcrash", "heavyslam", "highhorsepower", "hyperbeam", "icepunch", "icywind",
+      "ironhead", "knockoff", "megakick", "payback", "protect", "psychup", "raindance", "rest",
+      "rockslide", "rocktomb", "round", "safeguard", "sleeptalk", "smackdown", "snore",
+      "stompingtantrum", "stoneedge", "substitute", "sunnyday", "superpower", "terrainpulse",
+      "thunder", "thunderbolt", "thunderpunch", "thunderwave", "wideguard", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -3064,10 +3384,10 @@
       "grassknot", "gyroball", "hammerarm", "hardpress", "headsmash", "heatcrash", "heatwave",
       "heavyslam", "helpinghand", "highhorsepower", "hyperbeam", "ironhead", "irontail", "knockoff",
       "lowkick", "lowsweep", "mudslap", "overheat", "poisonjab", "protect", "rest", "reversal",
-      "roar", "rockslide", "rocktomb", "round", "scald", "scaryface", "scorchingsands", "sleeptalk",
-      "smackdown", "snore", "solarbeam", "solarblade", "stompingtantrum", "stoneedge", "stormthrow",
-      "substitute", "suckerpunch", "sunnyday", "superpower", "taunt", "temperflare", "thrash",
-      "thunderpunch", "trailblaze", "wildcharge", "willowisp", "yawn", "zenheadbutt"
+      "roar", "rockslide", "rocktomb", "round", "scald", "scaryface", "scorchingsands", "slackoff",
+      "sleeptalk", "smackdown", "snore", "solarbeam", "solarblade", "stompingtantrum", "stoneedge",
+      "stormthrow", "substitute", "suckerpunch", "sunnyday", "superpower", "taunt", "temperflare",
+      "thrash", "thunderpunch", "trailblaze", "wildcharge", "willowisp", "yawn", "zenheadbutt"
     ],
     "megaForms": [
       {
@@ -3158,8 +3478,8 @@
       "crunch", "darkpulse", "doubleteam", "encore", "endure", "facade", "fakeout", "faketears",
       "firefang", "foulplay", "gigaimpact", "grassknot", "gunkshot", "hyperbeam", "hypervoice",
       "icefang", "irontail", "knockoff", "lashout", "nastyplot", "nightslash", "payback",
-      "playrough", "protect", "psychicfangs", "psychocut", "quickattack", "raindance", "rest",
-      "round", "screech", "seedbomb", "shadowball", "shadowclaw", "skittersmack", "slash",
+      "playrough", "protect", "psychicfangs", "psychocut", "psychup", "quickattack", "raindance",
+      "rest", "round", "screech", "seedbomb", "shadowball", "shadowclaw", "skittersmack", "slash",
       "sleeptalk", "snarl", "snore", "substitute", "suckerpunch", "sunnyday", "swagger", "taunt",
       "thief", "throatchop", "thunderfang", "thunderwave", "torment", "trailblaze", "trick", "uturn",
       "yawn"
@@ -3237,10 +3557,10 @@
       "dazzlinggleam", "doubleteam", "endure", "energyball", "expandingforce", "facade",
       "futuresight", "gigaimpact", "guardswap", "gyroball", "healingwish", "helpinghand",
       "hyperbeam", "hypnosis", "imprison", "lightscreen", "mistyexplosion", "moonblast", "moonlight",
-      "powerswap", "protect", "psychic", "psychicterrain", "psyshock", "raindance", "reflect",
-      "rest", "rockslide", "rocktomb", "round", "safeguard", "shadowball", "skillswap", "sleeptalk",
-      "snore", "storedpower", "substitute", "thunderwave", "trick", "trickroom", "wonderroom",
-      "yawn", "zenheadbutt"
+      "powerswap", "protect", "psychic", "psychicterrain", "psychup", "psyshock", "raindance",
+      "reflect", "rest", "rockslide", "rocktomb", "round", "safeguard", "shadowball", "skillswap",
+      "sleeptalk", "snore", "storedpower", "substitute", "thunderwave", "trick", "trickroom",
+      "wonderroom", "yawn", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -3290,10 +3610,10 @@
       "flamethrower", "fling", "gigaimpact", "grassknot", "healingwish", "healpulse", "helpinghand",
       "hyperbeam", "hypervoice", "icebeam", "icepunch", "icywind", "irontail", "lastresort",
       "lifedew", "lightscreen", "lowkick", "megakick", "mistyterrain", "protect", "psychic",
-      "psyshock", "raindance", "reflect", "rest", "round", "safeguard", "shadowball", "simplebeam",
-      "skillswap", "sleeptalk", "snore", "solarbeam", "stompingtantrum", "substitute", "sunnyday",
-      "surf", "sweetkiss", "throatchop", "thunder", "thunderbolt", "thunderpunch", "thunderwave",
-      "trickroom", "uproar", "wildcharge", "wish", "yawn", "zenheadbutt"
+      "psychup", "psyshock", "raindance", "reflect", "rest", "round", "safeguard", "shadowball",
+      "simplebeam", "skillswap", "sleeptalk", "snore", "solarbeam", "stompingtantrum", "substitute",
+      "sunnyday", "surf", "sweetkiss", "throatchop", "thunder", "thunderbolt", "thunderpunch",
+      "thunderwave", "trickroom", "uproar", "wildcharge", "wish", "yawn", "zenheadbutt"
     ],
     "megaForms": [
       {
@@ -3450,8 +3770,8 @@
       "destinybond", "disable", "endure", "energyball", "facade", "faketears", "gigadrain",
       "gigaimpact", "grassknot", "guardsplit", "guardswap", "haze", "hex", "hyperbeam", "imprison",
       "irondefense", "meanlook", "memento", "nastyplot", "nightshade", "payback", "phantomforce",
-      "poltergeist", "powersplit", "powerswap", "protect", "psychic", "raindance", "rest", "round",
-      "safeguard", "scaryface", "selfdestruct", "shadowball", "shadowclaw", "shadowpunch",
+      "poltergeist", "powersplit", "powerswap", "protect", "psychic", "psychup", "raindance", "rest",
+      "round", "safeguard", "scaryface", "selfdestruct", "shadowball", "shadowclaw", "shadowpunch",
       "skillswap", "sleeptalk", "snore", "substitute", "thief", "toxicspikes", "trick", "trickroom",
       "willowisp", "wonderroom", "zenheadbutt"
     ],
@@ -3575,7 +3895,7 @@
       "electroweb", "encore", "endure", "energyball", "facade", "fling", "helpinghand", "irontail",
       "lightscreen", "nuzzle", "pounce", "protect", "quickattack", "raindance", "rest",
       "risingvoltage", "roost", "round", "sleeptalk", "snore", "solarbeam", "speedswap",
-      "substitute", "taunt", "thunder", "thunderbolt", "thunderwave", "tickle", "uturn",
+      "substitute", "tailwind", "taunt", "thunder", "thunderbolt", "thunderwave", "tickle", "uturn",
       "voltswitch", "wildcharge"
     ],
     "megaForms": []
@@ -3669,6 +3989,25 @@
     "megaForms": []
   },
   {
+    "id": "cryogonal",
+    "name": "フリージオ",
+    "nameEn": "Cryogonal",
+    "types": ["ice"],
+    "baseStats": { "hp": 80, "atk": 50, "def": 50, "spa": 95, "spd": 135, "spe": 105 },
+    "abilities": ["levitate"],
+    "weightKg": 148,
+    "learnset": [
+      "acidarmor", "acrobatics", "ancientpower", "auroraveil", "avalanche", "bind", "blizzard",
+      "bodyslam", "chillingwater", "confuseray", "endure", "explosion", "facade", "flashcannon",
+      "freezedry", "frostbreath", "gigaimpact", "haze", "hyperbeam", "icebeam", "iceshard",
+      "icespinner", "iciclespear", "icywind", "irondefense", "lightscreen", "nightslash",
+      "poisonjab", "protect", "raindance", "rapidspin", "recover", "reflect", "rest", "round",
+      "scaryface", "selfdestruct", "sheercold", "slash", "sleeptalk", "snore", "snowscape",
+      "solarbeam", "substitute", "tripleaxel", "waterpulse"
+    ],
+    "megaForms": []
+  },
+  {
     "id": "stunfisk",
     "name": "マッギョ",
     "nameEn": "Stunfisk",
@@ -3756,10 +4095,10 @@
       "flashcannon", "fly", "focusblast", "focusenergy", "gigaimpact", "headsmash", "heatwave",
       "helpinghand", "hydropump", "hyperbeam", "hypervoice", "icefang", "irontail", "lashout",
       "nastyplot", "outrage", "payback", "protect", "psychup", "raindance", "reflect", "rest",
-      "roar", "rockslide", "rocktomb", "round", "scaleshot", "scaryface", "screech", "sleeptalk",
-      "snarl", "snore", "spite", "stealthrock", "steelwing", "stompingtantrum", "stoneedge",
-      "substitute", "sunnyday", "superpower", "surf", "tailwind", "taunt", "thief", "throatchop",
-      "thunderfang", "thunderwave", "triattack", "uproar", "uturn", "zenheadbutt"
+      "roar", "rockslide", "rocktomb", "roost", "round", "scaleshot", "scaryface", "screech",
+      "sleeptalk", "snarl", "snore", "spite", "stealthrock", "steelwing", "stompingtantrum",
+      "stoneedge", "substitute", "sunnyday", "superpower", "surf", "tailwind", "taunt", "thief",
+      "throatchop", "thunderfang", "thunderwave", "triattack", "uproar", "uturn", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -3780,6 +4119,66 @@
       "raindance", "rest", "round", "safeguard", "screech", "skittersmack", "sleeptalk", "snore",
       "solarbeam", "stringshot", "strugglebug", "substitute", "sunnyday", "tailwind", "thrash",
       "trailblaze", "uturn", "whirlwind", "wildcharge", "willowisp", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "cobalion",
+    "name": "コバルオン",
+    "nameEn": "Cobalion",
+    "types": ["steel", "fighting"],
+    "baseStats": { "hp": 91, "atk": 90, "def": 129, "spa": 90, "spd": 72, "spe": 108 },
+    "abilities": ["justified"],
+    "weightKg": 250,
+    "learnset": [
+      "aerialace", "airslash", "aurasphere", "bodypress", "bodyslam", "bounce", "brickbreak",
+      "calmmind", "closecombat", "coaching", "doubleedge", "endure", "facade", "flashcannon",
+      "focusblast", "gigaimpact", "heavyslam", "helpinghand", "hyperbeam", "irondefense", "ironhead",
+      "megahorn", "metalburst", "metalsound", "poisonjab", "protect", "psychup", "quickattack",
+      "quickguard", "raindance", "reflect", "rest", "reversal", "roar", "round", "sacredsword",
+      "safeguard", "sandstorm", "scaryface", "sleeptalk", "smartstrike", "snore", "stealthrock",
+      "steelbeam", "stoneedge", "substitute", "sunnyday", "superpower", "swordsdance", "taunt",
+      "thunderwave", "upperhand", "vacuumwave", "voltswitch", "xscissor", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "terrakion",
+    "name": "テラキオン",
+    "nameEn": "Terrakion",
+    "types": ["rock", "fighting"],
+    "baseStats": { "hp": 91, "atk": 129, "def": 90, "spa": 72, "spd": 90, "spe": 108 },
+    "abilities": ["justified"],
+    "weightKg": 260,
+    "learnset": [
+      "aerialace", "airslash", "aurasphere", "bodyslam", "brickbreak", "bulldoze", "calmmind",
+      "closecombat", "coaching", "doubleedge", "earthpower", "earthquake", "endure", "facade",
+      "focusblast", "gigaimpact", "headsmash", "helpinghand", "highhorsepower", "hyperbeam",
+      "ironhead", "megahorn", "poisonjab", "protect", "psychup", "quickattack", "quickguard",
+      "reflect", "rest", "reversal", "roar", "rockblast", "rockslide", "rocktomb", "round",
+      "sacredsword", "safeguard", "sandstorm", "scaryface", "sleeptalk", "smackdown", "smartstrike",
+      "snore", "stealthrock", "stompingtantrum", "stoneedge", "substitute", "superpower",
+      "swordsdance", "taunt", "upperhand", "xscissor", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "virizion",
+    "name": "ビリジオン",
+    "nameEn": "Virizion",
+    "types": ["grass", "fighting"],
+    "baseStats": { "hp": 91, "atk": 90, "def": 72, "spa": 90, "spd": 129, "spe": 108 },
+    "abilities": ["justified"],
+    "weightKg": 200,
+    "learnset": [
+      "aerialace", "airslash", "aurasphere", "bodyslam", "bounce", "brickbreak", "bulletseed",
+      "calmmind", "closecombat", "coaching", "doubleedge", "endure", "energyball", "facade",
+      "focusblast", "gigadrain", "gigaimpact", "grassknot", "grassyglide", "helpinghand",
+      "hornleech", "hyperbeam", "leafblade", "leafstorm", "lightscreen", "megahorn", "protect",
+      "psychup", "quickattack", "quickguard", "reflect", "rest", "reversal", "roar", "round",
+      "sacredsword", "safeguard", "scaryface", "seedbomb", "sleeptalk", "smartstrike", "snore",
+      "solarbeam", "solarblade", "stoneedge", "substitute", "sunnyday", "superpower", "swordsdance",
+      "synthesis", "taunt", "trailblaze", "upperhand", "vacuumwave", "xscissor", "zenheadbutt"
     ],
     "megaForms": []
   },
@@ -3860,6 +4259,38 @@
     "types": ["water", "dark"],
     "baseStats": { "hp": 72, "atk": 95, "def": 67, "spa": 103, "spd": 71, "spe": 122 },
     "abilities": ["torrent", "protean"],
+    "weightKg": 40,
+    "learnset": [
+      "acrobatics", "aerialace", "blizzard", "bounce", "brickbreak", "brutalswing", "chillingwater",
+      "counter", "darkpulse", "dig", "dive", "doubleteam", "endure", "extrasensory", "facade",
+      "fling", "flipturn", "gigaimpact", "grassknot", "gunkshot", "haze", "helpinghand",
+      "hydrocannon", "hydropump", "hyperbeam", "icebeam", "icepunch", "icywind", "liquidation",
+      "lowkick", "lowsweep", "mudshot", "mudslap", "nightslash", "protect", "quickattack",
+      "raindance", "rest", "rockslide", "rocktomb", "roleplay", "round", "shadowsneak",
+      "skittersmack", "sleeptalk", "sludgewave", "smackdown", "snore", "snowscape", "spikes",
+      "substitute", "surf", "switcheroo", "swordsdance", "taunt", "thief", "toxicspikes",
+      "trailblaze", "upperhand", "uturn", "waterfall", "waterpulse", "watershuriken", "weatherball"
+    ],
+    "megaForms": [
+      {
+        "id": "greninjamega",
+        "name": "メガゲッコウガ",
+        "nameEn": "Greninja-Mega",
+        "requiredItem": "greninjite",
+        "types": ["water", "dark"],
+        "baseStats": { "hp": 72, "atk": 125, "def": 77, "spa": 133, "spd": 81, "spe": 142 },
+        "ability": "protean",
+        "weightKg": 40
+      }
+    ]
+  },
+  {
+    "id": "greninjabond",
+    "name": "ゲッコウガ(きずなへんげ)",
+    "nameEn": "Greninja-Bond",
+    "types": ["water", "dark"],
+    "baseStats": { "hp": 72, "atk": 95, "def": 67, "spa": 103, "spd": 71, "spe": 122 },
+    "abilities": ["battlebond"],
     "weightKg": 40,
     "learnset": [
       "acrobatics", "aerialace", "blizzard", "bounce", "brickbreak", "brutalswing", "chillingwater",
@@ -4196,8 +4627,8 @@
       "afteryou", "amnesia", "attract", "calmmind", "charm", "copycat", "cottonguard", "cottonspore",
       "dazzlinggleam", "drainingkiss", "drainpunch", "endeavor", "endure", "energyball", "facade",
       "faketears", "flamethrower", "gigaimpact", "helpinghand", "hyperbeam", "lightscreen",
-      "mistyexplosion", "playrough", "protect", "psychic", "raindance", "rest", "round", "safeguard",
-      "sleeptalk", "snore", "stickyweb", "stringshot", "substitute", "sunnyday", "surf",
+      "mistyexplosion", "playrough", "protect", "psychic", "psychup", "raindance", "rest", "round",
+      "safeguard", "sleeptalk", "snore", "stickyweb", "stringshot", "substitute", "sunnyday", "surf",
       "sweetscent", "thief", "thunder", "thunderbolt", "wish", "yawn"
     ],
     "megaForms": []
@@ -5093,10 +5524,11 @@
       "earthpower", "earthquake", "endure", "energyball", "extrasensory", "facade", "fireblast",
       "flamethrower", "fling", "fly", "focusblast", "gigaimpact", "glare", "grassknot", "heatwave",
       "helpinghand", "hurricane", "hydropump", "hyperbeam", "hypervoice", "icebeam", "icywind",
-      "lashout", "lightscreen", "outrage", "playrough", "protect", "raindance", "rest", "rockslide",
-      "roost", "round", "safeguard", "scaleshot", "shadowball", "shadowclaw", "sleeptalk", "snarl",
-      "snore", "solarbeam", "steelwing", "stompingtantrum", "substitute", "sunnyday", "superpower",
-      "surf", "thunder", "thunderbolt", "thunderwave", "tickle", "triattack", "uproar", "whirlwind"
+      "lashout", "lightscreen", "outrage", "playrough", "protect", "psychup", "raindance", "rest",
+      "rockslide", "roost", "round", "safeguard", "scaleshot", "shadowball", "shadowclaw",
+      "sleeptalk", "snarl", "snore", "solarbeam", "steelwing", "stompingtantrum", "substitute",
+      "sunnyday", "superpower", "surf", "thunder", "thunderbolt", "thunderwave", "tickle",
+      "triattack", "uproar", "whirlwind"
     ],
     "megaForms": [
       {
@@ -5659,6 +6091,43 @@
     "megaForms": []
   },
   {
+    "id": "regieleki",
+    "name": "レジエレキ",
+    "nameEn": "Regieleki",
+    "types": ["electric"],
+    "baseStats": { "hp": 80, "atk": 100, "def": 50, "spa": 100, "spd": 50, "spe": 200 },
+    "abilities": ["transistor"],
+    "weightKg": 145,
+    "learnset": [
+      "acrobatics", "agility", "ancientpower", "assurance", "bodyslam", "bounce", "charge",
+      "chargebeam", "eerieimpulse", "electricterrain", "electroball", "electroweb", "endure",
+      "explosion", "extremespeed", "facade", "gigaimpact", "hyperbeam", "lightscreen", "lockon",
+      "magnetrise", "protect", "raindance", "rapidspin", "reflect", "rest", "risingvoltage", "round",
+      "safeguard", "screech", "selfdestruct", "sleeptalk", "snore", "substitute", "supercellslam",
+      "thrash", "thunder", "thunderbolt", "thundercage", "thunderwave", "voltswitch", "wildcharge",
+      "zapcannon"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "regidrago",
+    "name": "レジドラゴ",
+    "nameEn": "Regidrago",
+    "types": ["dragon"],
+    "baseStats": { "hp": 200, "atk": 100, "def": 50, "spa": 100, "spd": 50, "spe": 80 },
+    "abilities": ["dragonsmaw"],
+    "weightKg": 200,
+    "learnset": [
+      "ancientpower", "bite", "bodyslam", "breakingswipe", "crunch", "dracometeor", "dragoncheer",
+      "dragonclaw", "dragondance", "dragonenergy", "dragonpulse", "earthpower", "earthquake",
+      "endure", "explosion", "facade", "firefang", "focusenergy", "gigaimpact", "hammerarm",
+      "hyperbeam", "icefang", "lightscreen", "outrage", "protect", "reflect", "rest", "reversal",
+      "round", "safeguard", "scaleshot", "selfdestruct", "sleeptalk", "snore", "substitute",
+      "thrash", "thunderfang"
+    ],
+    "megaForms": []
+  },
+  {
     "id": "wyrdeer",
     "name": "アヤシシ",
     "nameEn": "Wyrdeer",
@@ -6052,6 +6521,26 @@
     "megaForms": []
   },
   {
+    "id": "grafaiai",
+    "name": "タギングル",
+    "nameEn": "Grafaiai",
+    "types": ["poison", "normal"],
+    "baseStats": { "hp": 63, "atk": 95, "def": 65, "spa": 80, "spd": 72, "spe": 110 },
+    "abilities": ["unburden", "poisontouch", "prankster"],
+    "weightKg": 27.2,
+    "learnset": [
+      "acidspray", "acrobatics", "batonpass", "bite", "copycat", "crosspoison", "dig", "doodle",
+      "doubleedge", "encore", "endeavor", "endure", "facade", "flatter", "fling", "foulplay",
+      "gigaimpact", "gunkshot", "helpinghand", "knockoff", "lowkick", "lowsweep", "mudshot",
+      "mudslap", "nastyplot", "partingshot", "poisonfang", "poisonjab", "pounce", "protect",
+      "psychup", "raindance", "rest", "scaryface", "shadowclaw", "skittersmack", "slash",
+      "sleeptalk", "sludgebomb", "sludgewave", "substitute", "sunnyday", "superfang", "swagger",
+      "switcheroo", "swordsdance", "taunt", "thief", "throatchop", "toxic", "toxicspikes",
+      "trailblaze", "uturn", "venoshock", "xscissor"
+    ],
+    "megaForms": []
+  },
+  {
     "id": "scovillain",
     "name": "スコヴィラン",
     "nameEn": "Scovillain",
@@ -6209,6 +6698,71 @@
     "megaForms": []
   },
   {
+    "id": "flamigo",
+    "name": "カラミンゴ",
+    "nameEn": "Flamigo",
+    "types": ["flying", "fighting"],
+    "baseStats": { "hp": 82, "atk": 115, "def": 74, "spa": 75, "spd": 64, "spe": 90 },
+    "abilities": ["scrappy", "tangledfeet", "costar"],
+    "weightKg": 37,
+    "learnset": [
+      "acrobatics", "aerialace", "agility", "aircutter", "airslash", "bravebird", "bulkup",
+      "chillingwater", "closecombat", "copycat", "detect", "doubleteam", "dualwingbeat", "endeavor",
+      "endure", "facade", "featherdance", "feint", "fling", "fly", "focusenergy", "gigaimpact",
+      "hurricane", "hyperbeam", "liquidation", "lowkick", "lowsweep", "lunge", "megakick", "payback",
+      "pounce", "protect", "psychup", "quickguard", "rest", "reversal", "roost", "skyattack",
+      "sleeptalk", "substitute", "swordsdance", "tailwind", "taunt", "thief", "throatchop",
+      "upperhand", "uturn", "waterpulse", "wideguard"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "dondozo",
+    "name": "ヘイラッシャ",
+    "nameEn": "Dondozo",
+    "types": ["water"],
+    "baseStats": { "hp": 150, "atk": 100, "def": 115, "spa": 65, "spd": 65, "spe": 35 },
+    "abilities": ["unaware", "oblivious", "waterveil"],
+    "weightKg": 220,
+    "learnset": [
+      "aquatail", "avalanche", "bodypress", "bodyslam", "bulldoze", "chillingwater", "crunch",
+      "curse", "dive", "doubleedge", "earthquake", "endure", "facade", "flail", "gigaimpact",
+      "heavyslam", "hydropump", "hyperbeam", "icefang", "irontail", "liquidation", "nobleroar",
+      "orderup", "outrage", "protect", "raindance", "rest", "rockslide", "scaryface", "sleeptalk",
+      "soak", "stompingtantrum", "substitute", "surf", "thrash", "tickle", "waterfall", "waterpulse",
+      "wavecrash", "zenheadbutt"
+    ],
+    "megaForms": []
+  },
+  {
+    "id": "tatsugiri",
+    "name": "シャリタツ",
+    "nameEn": "Tatsugiri",
+    "types": ["dragon", "water"],
+    "baseStats": { "hp": 68, "atk": 50, "def": 60, "spa": 120, "spd": 95, "spe": 82 },
+    "abilities": ["commander", "stormdrain"],
+    "weightKg": 8,
+    "learnset": [
+      "batonpass", "chillingwater", "counter", "dracometeor", "dragoncheer", "dragondance",
+      "dragonpulse", "endure", "facade", "gigaimpact", "helpinghand", "hydropump", "hyperbeam",
+      "icywind", "lunge", "memento", "mirrorcoat", "muddywater", "nastyplot", "outrage", "protect",
+      "raindance", "rapidspin", "rest", "sleeptalk", "soak", "substitute", "surf", "taunt",
+      "tripleaxel", "waterpulse", "whirlpool"
+    ],
+    "megaForms": [
+      {
+        "id": "tatsugiricurlymega",
+        "name": "メガシャリタツ",
+        "nameEn": "Tatsugiri-Curly-Mega",
+        "requiredItem": "tatsugirinite",
+        "types": ["dragon", "water"],
+        "baseStats": { "hp": 68, "atk": 65, "def": 90, "spa": 135, "spd": 125, "spe": 92 },
+        "ability": "specialorder",
+        "weightKg": 24
+      }
+    ]
+  },
+  {
     "id": "annihilape",
     "name": "コノヨザル",
     "nameEn": "Annihilape",
@@ -6222,12 +6776,12 @@
       "dynamicpunch", "earthquake", "encore", "endeavor", "endure", "facade", "firepunch", "fling",
       "focusblast", "focusenergy", "focuspunch", "gigaimpact", "gunkshot", "helpinghand",
       "hyperbeam", "icepunch", "lashout", "lowkick", "lowsweep", "nightshade", "nightslash",
-      "outrage", "overheat", "phantomforce", "poisonjab", "protect", "ragefist", "raindance", "rest",
-      "reversal", "rockslide", "rocktomb", "scaryface", "screech", "seedbomb", "seismictoss",
-      "shadowball", "shadowclaw", "shadowpunch", "sleeptalk", "smackdown", "spite", "stealthrock",
-      "stompingtantrum", "stoneedge", "stormthrow", "substitute", "sunnyday", "swagger", "taunt",
-      "thief", "thrash", "throatchop", "thunder", "thunderbolt", "thunderpunch", "torment", "uproar",
-      "uturn", "vacuumwave"
+      "outrage", "overheat", "phantomforce", "poisonjab", "protect", "psychup", "ragefist",
+      "raindance", "rest", "reversal", "rockslide", "rocktomb", "scaryface", "screech", "seedbomb",
+      "seismictoss", "shadowball", "shadowclaw", "shadowpunch", "sleeptalk", "smackdown", "spite",
+      "stealthrock", "stompingtantrum", "stoneedge", "stormthrow", "substitute", "sunnyday",
+      "swagger", "taunt", "thief", "thrash", "throatchop", "thunder", "thunderbolt", "thunderpunch",
+      "torment", "uproar", "uturn", "vacuumwave"
     ],
     "megaForms": []
   },

@@ -268,3 +268,61 @@ describe('天気・フィールド・壁・持ち物・特性', () => {
     expect(formatKo(calcDamage(context('earthquake', { defender })).ko)).toBe('確定1発');
   });
 });
+
+describe('新しいレギュレーション(手本の計算機がまだ対応していないもの)', () => {
+  // 手で計算した値と比べる。式は第9世代の本編(@smogon/calc の gen789.ts)と同じ
+  const garchompWith = (itemId: string | null) => makeCombatant({ ...garchomp(), itemId }, null, masterData);
+
+  it('こだわりハチマキ: 物理技の こうげき が 1.5 倍(182 → 273)', () => {
+    expect(calcDamage(context('earthquake', { attacker: garchompWith('choiceband') })).detail.attack).toBe(273);
+    // 特殊技には効かない
+    expect(calcDamage(context('flamethrower', { attacker: garchompWith('choiceband') })).detail.attack).toBe(90);
+  });
+
+  it('こだわりメガネ: 特殊技の とくこう が 1.5 倍(90 → 135)', () => {
+    expect(calcDamage(context('flamethrower', { attacker: garchompWith('choicespecs') })).detail.attack).toBe(135);
+    expect(calcDamage(context('earthquake', { attacker: garchompWith('choicespecs') })).detail.attack).toBe(182);
+  });
+
+  it('とつげきチョッキ: 特殊技を受けるときの とくぼう が 1.5 倍(メタグロス 110 → 165)', () => {
+    const vest = makeCombatant({ ...metagross(), itemId: 'assaultvest' }, null, masterData);
+    expect(calcDamage(context('flamethrower', { defender: vest })).detail.defense).toBe(165);
+    expect(calcDamage(context('earthquake', { defender: vest })).detail.defense).toBe(150); // 物理技には効かない
+  });
+
+  it('どくぼうそう: どく のとき物理技の威力が 1.5 倍(ザングース の きりさく 80 → 120。チャンピオンズでは きりさく の威力が 80)', () => {
+    const zangoose = createIndividual('zangoose', 'toxicboost');
+    const poisoned = makeCombatant(zangoose, null, masterData, { status: 'psn' });
+    const healthy = makeCombatant(zangoose, null, masterData);
+    expect(calcDamage(context('slash', { attacker: poisoned })).detail.power).toBe(120);
+    expect(calcDamage(context('slash', { attacker: healthy })).detail.power).toBe(80);
+  });
+
+  it('トランジスタ: でんき技の とくこう が 1.3 倍(5325/4096)', () => {
+    const regieleki = makeCombatant(createIndividual('regieleki', 'transistor'), null, masterData);
+    const base = regieleki.battler.stats.spa;
+    const expected = Math.floor((base * 5325 + 2047) / 4096);
+    expect(calcDamage(context('thunderbolt', { attacker: regieleki })).detail.attack).toBe(expected);
+  });
+
+  it('りゅうのあぎと: ドラゴン技の こうげき・とくこう が 1.5 倍', () => {
+    const regidrago = makeCombatant(createIndividual('regidrago', 'dragonsmaw'), null, masterData);
+    const base = regidrago.battler.stats.spa;
+    expect(calcDamage(context('dragonenergy', { attacker: regidrago })).detail.attack).toBe(Math.floor((base * 6144 + 2047) / 4096));
+  });
+
+  it('ドラゴンエナジー: 自分のHPが多いほど強い(満タン 150、半分 75)', () => {
+    const regidrago = createIndividual('regidrago', 'dragonsmaw');
+    const full = makeCombatant(regidrago, null, masterData);
+    const half = makeCombatant(regidrago, null, masterData, { currentHp: Math.floor(full.battler.stats.hp / 2) });
+    expect(calcDamage(context('dragonenergy', { attacker: full })).detail.power).toBe(150);
+    expect(calcDamage(context('dragonenergy', { attacker: half })).detail.power).toBeLessThanOrEqual(75);
+  });
+
+  it('にぎりつぶす: 相手のHPが多いほど強い(満タン 120)', () => {
+    const regigigas = makeCombatant(createIndividual('regigigas', 'slowstart'), null, masterData);
+    expect(calcDamage(context('crushgrip', { attacker: regigigas })).detail.power).toBe(120);
+    const damaged = makeCombatant(metagross(), null, masterData, { currentHp: 1 });
+    expect(calcDamage(context('crushgrip', { attacker: regigigas, defender: damaged })).detail.power).toBe(1);
+  });
+});

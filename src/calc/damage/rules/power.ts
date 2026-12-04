@@ -87,6 +87,11 @@ const abilityRule: ModifierRule = (s) => {
     result.push(mod('power', 5448, abilityName(s, aura)));
   }
 
+  // どくぼうそう: どく・もうどく のとき、物理技の威力が 1.5 倍
+  if (a === 'toxicboost' && isOneOf(s.attacker.status, 'psn', 'tox') && move.category === 'physical') {
+    result.push(mod('power', 6144, abilityName(s, a)));
+  }
+
   if (
     (a === 'sheerforce' && move.hasSecondary === true) ||
     (a === 'sandforce' && s.weather === 'sand' && isOneOf(move.type, 'rock', 'ground', 'steel')) ||

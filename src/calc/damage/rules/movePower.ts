@@ -96,13 +96,19 @@ export function resolveBasePower(s: Input): PowerResult {
       return power > 0 ? { power } : { power: 0, reason: '投げられる持ち物を持っていないと失敗する技です' };
     }
     case 'eruption':
-    case 'waterspout': // ふんか・しおふき: 自分のHPが多いほど強い
+    case 'waterspout':
+    case 'dragonenergy': // ふんか・しおふき・ドラゴンエナジー: 自分のHPが多いほど強い
       return { power: Math.max(1, Math.floor((150 * attacker.currentHp) / attacker.battler.stats.hp)) };
     case 'flail':
     case 'reversal': {
       // じたばた・きしかいせい: 自分のHPが少ないほど強い
       const p = Math.floor((48 * attacker.currentHp) / attacker.battler.stats.hp);
       return { power: p <= 1 ? 200 : p <= 4 ? 150 : p <= 9 ? 100 : p <= 16 ? 80 : p <= 32 ? 40 : 20 };
+    }
+    case 'crushgrip': {
+      // にぎりつぶす: 相手のHPが多いほど強い(最大120)
+      const ratio = 100 * Math.floor((defender.currentHp * 4096) / defender.battler.stats.hp);
+      return { power: Math.floor(Math.floor((120 * ratio + 2048 - 1) / 4096) / 100) || 1 };
     }
     case 'hardpress': {
       // ハードプレス: 相手のHPが多いほど強い(最大100)

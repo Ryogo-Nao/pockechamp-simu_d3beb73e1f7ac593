@@ -30,7 +30,13 @@ const attackAbilityRule: ModifierRule = (s) => {
   ) {
     return [mod('attack', 6144, abilityName(s, a))];
   }
-  if (a === 'firemane' && move.type === 'fire') return [mod('attack', 6144, abilityName(s, a))];
+  if (
+    (a === 'firemane' && move.type === 'fire') ||
+    (a === 'dragonsmaw' && move.type === 'dragon') // りゅうのあぎと: ドラゴン技が 1.5 倍
+  ) {
+    return [mod('attack', 6144, abilityName(s, a))];
+  }
+  if (a === 'transistor' && move.type === 'electric') return [mod('attack', 5325, abilityName(s, a))]; // トランジスタ: 第9世代では 1.3 倍
   if ((a === 'waterbubble' && move.type === 'water') || (isOneOf(a, 'hugepower', 'purepower') && physical)) {
     return [mod('attack', 8192, abilityName(s, a))];
   }
@@ -53,11 +59,18 @@ const defenderAbilityOnAttackRule: ModifierRule = (s) => {
   return result;
 };
 
-/** でんきだま: ピカチュウが持つと こうげき・とくこう が2倍 */
-const lightBallRule: ModifierRule = (s) =>
-  s.attackerItem === 'lightball' && s.attacker.individual.speciesId.startsWith('pikachu')
-    ? [mod('attack', 8192, s.data.items.get('lightball')?.name ?? 'でんきだま')]
-    : [];
+/** 攻撃側の持ち物 */
+const attackItemRule: ModifierRule = (s) => {
+  const item = s.attackerItem;
+  const name = (id: string) => s.data.items.get(id)?.name ?? id;
+  // でんきだま: ピカチュウが持つと こうげき・とくこう が2倍
+  if (item === 'lightball' && s.attacker.individual.speciesId.startsWith('pikachu')) return [mod('attack', 8192, name(item))];
+  // こだわりハチマキ: 物理技の こうげき が 1.5 倍。こだわりメガネ: 特殊技の とくこう が 1.5 倍
+  if ((item === 'choiceband' && s.move.category === 'physical') || (item === 'choicespecs' && s.move.category === 'special')) {
+    return [mod('attack', 6144, name(item))];
+  }
+  return [];
+};
 
 /** 天気による防御の上昇: すなあらし で いわタイプの とくぼう、ゆき で こおりタイプの ぼうぎょ が 1.5 倍 */
 const weatherDefenseRule: ModifierRule = (s) => {
@@ -73,6 +86,12 @@ const weatherDefenseRule: ModifierRule = (s) => {
 };
 
 /** 防御側の特性 */
+/** 防御側の持ち物。とつげきチョッキ: 特殊技を受けるときの とくぼう が 1.5 倍 */
+const defenseItemRule: ModifierRule = (s) =>
+  s.defenderItem === 'assaultvest' && !s.hitsPhysical
+    ? [mod('defense', 6144, `相手の${s.data.items.get('assaultvest')?.name ?? 'とつげきチョッキ'}`)]
+    : [];
+
 const defenseAbilityRule: ModifierRule = (s) => {
   const d = s.defenderAbility;
   if (d === 'marvelscale' && s.defender.status !== null && s.hitsPhysical) return [mod('defense', 6144, abilityName(s, d))];
@@ -85,7 +104,8 @@ export const STAT_RULES: readonly ModifierRule[] = [
   hustleRule,
   attackAbilityRule,
   defenderAbilityOnAttackRule,
-  lightBallRule,
+  attackItemRule,
   weatherDefenseRule,
+  defenseItemRule,
   defenseAbilityRule,
 ];

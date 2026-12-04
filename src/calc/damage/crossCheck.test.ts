@@ -9,7 +9,7 @@
 // ポケモンをデータに足したあとに npm test を実行すると、足したポケモンも自動で対象に入る。
 // 手本と合わない技や特性があれば、ここで失敗して、どの組み合わせかが表示される。
 
-import { Field, Generations, Move, Pokemon, calculate } from '@smogon/calc';
+import { Field, Generations, Move, Pokemon, calculate, toID } from '@smogon/calc';
 import { describe, expect, it } from 'vitest';
 import { masterData, type PokemonData } from '../../data/index.ts';
 import { changeItem } from '../../domain/editIndividual.ts';
@@ -28,6 +28,24 @@ import { calcDamage } from './pipeline.ts';
 import { UNSUPPORTED_ABILITY_IDS } from './rules/index.ts';
 
 const gen = Generations.get(0); // 手本の中での「チャンピオンズ」の番号
+
+// ---------------------------------------------------------------------------
+// 手本が知らないもの
+//
+// 手本(@smogon/calc 0.12.0)は、2026年9月の時点のデータで作られている。
+// そのあとの新しいレギュレーションで増えたポケモンや、手本のチャンピオンズ用の計算に
+// まだ入っていない特性・技は、比べようがないので外す。
+// これらは pipeline.test.ts の「新しいレギュレーション」で、手で計算した値と比べている。
+// 手本が新しくなったら、ここから外して、突き合わせの対象に戻す。
+// ---------------------------------------------------------------------------
+
+/** 手本のチャンピオンズ用の計算に、まだ入っていない特性 */
+const NOT_IN_REFERENCE_ABILITIES = new Set(['toxicboost', 'transistor', 'dragonsmaw']);
+/** 手本のチャンピオンズ用の計算に、まだ入っていない技 */
+const NOT_IN_REFERENCE_MOVES = new Set(['crushgrip', 'dragonenergy']);
+
+/** 手本が、そのポケモン(の姿)を知っているか */
+const referenceKnows = (nameEn: string) => gen.species.get(toID(nameEn)) !== undefined;
 
 // ---------------------------------------------------------------------------
 // 試すポケモン: データにある全ポケモン × 持てる特性すべて、さらにメガシンカ後の姿
@@ -195,7 +213,15 @@ const NOT_CALCULATED = new Set(['counter', 'endeavor', 'beatup']);
 function pickPairs(scenarioIndex: number): [Setup, Setup][] {
   const full = import.meta.env.VITE_CROSS_CHECK === 'full';
   // 計算に入れていない特性(UNSUPPORTED_ABILITY_IDS)を持つ姿は、比べる対象から外す
-  const usable = SETUPS.filter((setup) => !UNSUPPORTED_ABILITY_IDS.has(effectiveAbilityId(setup)));
+  const usable = SETUPS.filter((setup) => {
+    const ability = effectiveAbilityId(setup);
+    const megaForm = setup.species.megaForms.find((form) => form.requiredItem === setup.megaItemId);
+    return (
+      !UNSUPPORTED_ABILITY_IDS.has(ability) &&
+      !NOT_IN_REFERENCE_ABILITIES.has(ability) &&
+      referenceKnows(megaForm?.nameEn ?? setup.species.nameEn)
+    );
+  });
   let seed = 12345 + scenarioIndex * 7919;
   const next = (limit: number) => {
     seed = (seed * 1103515245 + 12345) % 2147483648; // かんたんな疑似乱数(同じ種からは、いつも同じ並びが出る)
@@ -225,7 +251,7 @@ describe('手本(@smogon/calc)と、16通りのダメージがすべて一致す
 
           for (const moveId of attackerSetup.species.learnset) {
             const move = masterData.moves.get(moveId)!;
-            if (move.category === 'status' || NOT_CALCULATED.has(moveId)) continue;
+            if (move.category === 'status' || NOT_CALCULATED.has(moveId) || NOT_IN_REFERENCE_MOVES.has(moveId)) continue;
             const isSpread = conditions.isDoubles && (move.target === 'allAdjacent' || move.target === 'allAdjacentFoes');
 
             const ours = calcDamage({ attacker, defender, move, conditions: { ...conditions, isSpread }, data: masterData });

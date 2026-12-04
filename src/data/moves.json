@@ -970,6 +970,30 @@
     "flags": ["metronome", "mirror", "protect", "reflectable"]
   },
   {
+    "id": "conversion",
+    "name": "テクスチャー",
+    "nameEn": "Conversion",
+    "type": "normal",
+    "category": "status",
+    "power": 0,
+    "accuracy": null,
+    "priority": 0,
+    "target": "self",
+    "flags": ["metronome", "snatch"]
+  },
+  {
+    "id": "conversion2",
+    "name": "テクスチャー２",
+    "nameEn": "Conversion 2",
+    "type": "normal",
+    "category": "status",
+    "power": 0,
+    "accuracy": null,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["bypasssub", "metronome"]
+  },
+  {
     "id": "copycat",
     "name": "まねっこ",
     "nameEn": "Copycat",
@@ -1127,6 +1151,19 @@
     "target": "normal",
     "flags": ["contact", "metronome", "mirror", "protect", "slicing"],
     "hasSecondary": true
+  },
+  {
+    "id": "crushgrip",
+    "name": "にぎりつぶす",
+    "nameEn": "Crush Grip",
+    "type": "normal",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["contact", "metronome", "mirror", "protect"],
+    "variablePower": true
   },
   {
     "id": "curse",
@@ -1292,6 +1329,18 @@
     ]
   },
   {
+    "id": "doodle",
+    "name": "うつしえ",
+    "nameEn": "Doodle",
+    "type": "normal",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "adjacentFoe",
+    "flags": []
+  },
+  {
     "id": "doubleedge",
     "name": "すてみタックル",
     "nameEn": "Double-Edge",
@@ -1401,6 +1450,19 @@
     "target": "normal",
     "flags": ["metronome", "mirror", "noparentalbond", "protect"],
     "multihit": 2
+  },
+  {
+    "id": "dragonenergy",
+    "name": "ドラゴンエナジー",
+    "nameEn": "Dragon Energy",
+    "type": "dragon",
+    "category": "special",
+    "power": 150,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "flags": ["mirror", "protect"],
+    "variablePower": true
   },
   {
     "id": "dragonpulse",
@@ -2219,7 +2281,7 @@
     "type": "ice",
     "category": "special",
     "power": 60,
-    "accuracy": 90,
+    "accuracy": 100,
     "priority": 0,
     "target": "normal",
     "flags": ["metronome", "mirror", "protect"],
@@ -3241,6 +3303,19 @@
     "hasSecondary": true
   },
   {
+    "id": "lusterpurge",
+    "name": "ラスターパージ",
+    "nameEn": "Luster Purge",
+    "type": "psychic",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["metronome", "mirror", "protect"],
+    "hasSecondary": true
+  },
+  {
     "id": "machpunch",
     "name": "マッハパンチ",
     "nameEn": "Mach Punch",
@@ -3275,6 +3350,18 @@
     "priority": 0,
     "target": "all",
     "flags": ["metronome", "mirror"]
+  },
+  {
+    "id": "magmastorm",
+    "name": "マグマストーム",
+    "nameEn": "Magma Storm",
+    "type": "fire",
+    "category": "special",
+    "power": 100,
+    "accuracy": 75,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["metronome", "mirror", "protect"]
   },
   {
     "id": "magneticflux",
@@ -3392,7 +3479,7 @@
     "type": "steel",
     "category": "status",
     "power": 0,
-    "accuracy": 85,
+    "accuracy": 100,
     "priority": 0,
     "target": "normal",
     "flags": ["allyanim", "bypasssub", "metronome", "mirror", "protect", "reflectable", "sound"]
@@ -3469,6 +3556,19 @@
     "priority": -5,
     "target": "scripted",
     "flags": ["failmefirst", "noassist", "protect"]
+  },
+  {
+    "id": "mistball",
+    "name": "ミストボール",
+    "nameEn": "Mist Ball",
+    "type": "psychic",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["bullet", "metronome", "mirror", "protect"],
+    "hasSecondary": true
   },
   {
     "id": "mistyexplosion",
@@ -3706,6 +3806,18 @@
     "priority": 0,
     "target": "normal",
     "flags": ["metronome", "mirror", "protect"]
+  },
+  {
+    "id": "orderup",
+    "name": "いっちょうあがり",
+    "nameEn": "Order Up",
+    "type": "dragon",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["protect"]
   },
   {
     "id": "outrage",
@@ -4441,7 +4553,7 @@
     "type": "rock",
     "category": "physical",
     "power": 75,
-    "accuracy": 90,
+    "accuracy": 95,
     "priority": 0,
     "target": "allAdjacentFoes",
     "flags": ["metronome", "mirror", "protect"],
@@ -4629,7 +4741,7 @@
     "type": "normal",
     "category": "status",
     "power": 0,
-    "accuracy": 85,
+    "accuracy": 100,
     "priority": 0,
     "target": "normal",
     "flags": ["allyanim", "bypasssub", "metronome", "mirror", "protect", "reflectable", "sound"]
@@ -5206,7 +5318,7 @@
     "type": "steel",
     "category": "physical",
     "power": 70,
-    "accuracy": 90,
+    "accuracy": 100,
     "priority": 0,
     "target": "normal",
     "flags": ["contact", "metronome", "mirror", "protect"],
@@ -5703,6 +5815,18 @@
     "target": "normal",
     "flags": ["metronome", "mirror", "protect"],
     "hasSecondary": true
+  },
+  {
+    "id": "thundercage",
+    "name": "サンダープリズン",
+    "nameEn": "Thunder Cage",
+    "type": "electric",
+    "category": "special",
+    "power": 80,
+    "accuracy": 90,
+    "priority": 0,
+    "target": "normal",
+    "flags": ["mirror", "protect"]
   },
   {
     "id": "thunderfang",
