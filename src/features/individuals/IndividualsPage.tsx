@@ -7,6 +7,7 @@
 // 一覧と編集画面は、保存のしかたを知らない。「保存して」「削除して」と、この部品に頼むだけ。
 
 import { useEffect, useState } from 'react';
+import { Banner } from '../../components/Rows.tsx';
 import type { MasterData, RegulationData } from '../../data/index.ts';
 import { createIndividual, type Individual } from '../../domain/individual.ts';
 import type { Team } from '../../domain/team.ts';
@@ -91,12 +92,12 @@ export default function IndividualsPage({ data, regulation }: Props) {
   return (
     <>
       {errorMessage && (
-        <p className="notice notice-warn" role="alert">
-          {errorMessage}
-        </p>
+        <Banner kind="danger" role="alert">
+          <p>{errorMessage}</p>
+        </Banner>
       )}
       {individuals === null ? (
-        !errorMessage && <p className="card empty">読み込み中…</p>
+        !errorMessage && <p className="empty">読み込み中…</p>
       ) : (
         <IndividualList
           data={data}

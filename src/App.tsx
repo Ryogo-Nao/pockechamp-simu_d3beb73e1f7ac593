@@ -1,6 +1,7 @@
 // アプリ全体の枠。上の見出し、画面の切り替え(タブ)、いま選んでいる画面を表示する。
 
 import { useEffect, useState } from 'react';
+import { Settings, Swords, UserRound, UsersRound, type LucideIcon } from 'lucide-react';
 import './App.css';
 import { masterData } from './data/index.ts';
 import DamagePage from './features/damage/DamagePage.tsx';
@@ -10,21 +11,20 @@ import SettingsPage from './features/settings/SettingsPage.tsx';
 import TeamsPage from './features/teams/TeamsPage.tsx';
 import { loadRegulationId, saveRegulationId } from './storage/settings.ts';
 
-/** 画面の一覧。id は内部で使う名前、label は表示する名前 */
-const SCREENS = [
-  { id: 'individuals', label: '個体' },
-  { id: 'teams', label: 'チーム' },
-  { id: 'damage', label: 'ダメージ計算' },
-  { id: 'settings', label: '設定' },
+/** 画面の一覧。id は内部で使う名前、label は表示する名前、icon はタブの印 */
+const SCREENS: readonly { id: string; label: string; icon: LucideIcon }[] = [
+  { id: 'individuals', label: '個体', icon: UserRound },
+  { id: 'teams', label: 'チーム', icon: UsersRound },
+  { id: 'damage', label: 'ダメージ計算', icon: Swords },
+  { id: 'settings', label: '設定', icon: Settings },
 ] as const;
 
-type ScreenId = (typeof SCREENS)[number]['id'];
+type ScreenId = 'individuals' | 'teams' | 'damage' | 'settings';
 
 export default function App() {
   // useState は「画面が覚えておく値」を作る。値を変えると、React が画面を描き直す。
   // ここでは「いまどの画面を表示しているか」を覚えている。
   const [screenId, setScreenId] = useState<ScreenId>('individuals');
-  const screen = SCREENS.find((candidate) => candidate.id === screenId)!;
 
   // ダメージ計算の画面の一時データ。ほかの画面へ切り替えても消えないよう、ここで持つ
   // (ページを再読み込みすると消える。保存した個体には影響しない)
@@ -49,6 +49,12 @@ export default function App() {
     saveRegulationId(id).catch(() => {});
   };
 
+  /** 画面を切り替える。切り替えたら、いちばん上から見せる */
+  const openScreen = (id: ScreenId) => {
+    setScreenId(id);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <div className="app">
       <header className="app-header">
@@ -57,36 +63,35 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {screen.id === 'individuals' ? (
+        {screenId === 'individuals' ? (
           <IndividualsPage data={masterData} regulation={regulation} />
-        ) : screen.id === 'teams' ? (
+        ) : screenId === 'teams' ? (
           <TeamsPage data={masterData} />
-        ) : screen.id === 'damage' ? (
+        ) : screenId === 'damage' ? (
           <DamagePage data={masterData} regulation={regulation} state={damageState} onChange={setDamageState} />
         ) : (
           <SettingsPage data={masterData} regulation={regulation} onRegulationChange={changeRegulation} />
         )}
-
-        <footer className="app-footer">
-          <p>
-            個人の学習用に作った非公式のファンツールです。株式会社ポケモン・任天堂・クリーチャーズ・ゲームフリークとは関係ありません。
-          </p>
-          <p>データの出典: Pokémon Showdown(MIT)、PokéAPI(BSD 3条項)</p>
-        </footer>
       </main>
 
       <nav className="app-nav" aria-label="画面の切り替え">
-        {SCREENS.map((candidate) => (
-          <button
-            key={candidate.id}
-            type="button"
-            className="app-nav-button"
-            aria-current={candidate.id === screenId ? 'page' : undefined}
-            onClick={() => setScreenId(candidate.id)}
-          >
-            {candidate.label}
-          </button>
-        ))}
+        {SCREENS.map(({ id, label, icon: Icon }) => {
+          const isCurrent = id === screenId;
+          return (
+            <button
+              key={id}
+              type="button"
+              className="app-nav-button"
+              aria-current={isCurrent ? 'page' : undefined}
+              onClick={() => openScreen(id as ScreenId)}
+            >
+              <span className="app-nav-icon">
+                <Icon className="icon" size={22} strokeWidth={isCurrent ? 2.25 : 1.75} aria-hidden="true" />
+              </span>
+              {label}
+            </button>
+          );
+        })}
       </nav>
     </div>
   );

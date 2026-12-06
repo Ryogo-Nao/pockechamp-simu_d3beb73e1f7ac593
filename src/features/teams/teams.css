@@ -1,57 +1,68 @@
 /* チームの画面。 */
 
-.team-card {
-  gap: 6px;
+/* 一覧の箱: メンバーの名前を3列に並べる */
+.team-members {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin-top: 4px;
 }
 
-.team-name {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+.team-member {
+  font-size: var(--fs-compact);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.member-list,
-.candidate-list {
-  display: flex;
-  flex-direction: column;
+.team-member.is-empty {
+  color: var(--faint);
 }
 
-.member-row,
-.candidate-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-
-.member-row:first-child,
-.candidate-row:first-child {
-  border-top: none;
+/* 編集画面のメンバーの行 */
+.member-row {
+  gap: 8px;
+  padding-right: 12px;
 }
 
 /* 並び順の番号 */
 .member-number {
   flex: none;
-  width: 1.8em;
-  height: 1.8em;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--accent-soft);
+  font-size: var(--fs-sub);
   font-weight: 700;
+  color: var(--link);
   font-variant-numeric: tabular-nums;
 }
 
-.member-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* 行の中の、名前の下の1行(タイプ / 実数値)。はみ出す分は「…」にする */
+.summary-compact {
+  gap: 0;
 }
 
-.candidate-row .summary {
-  flex: 1;
+.summary-compact .summary-name {
+  font-size: var(--fs-body);
+}
+
+.summary-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 実数値は省略せず、入りきらないときは次の行へ送る */
+.summary-line.summary-numbers {
+  overflow: visible;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-numbers .nowrap {
+  white-space: nowrap;
 }
