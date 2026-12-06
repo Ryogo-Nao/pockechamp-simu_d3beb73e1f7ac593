@@ -1,6 +1,6 @@
-// 選択欄に並べる文字を作る関数。
+// 選択欄に並べる文字と、行の右に出す値の表示を作る関数。
 
-import type { SelectGroup, SelectOption } from '../../components/SelectField.tsx';
+import type { SelectGroup, SelectOption } from '../../components/Rows.tsx';
 import type { ItemData, MasterData, MoveData, NatureData, PokemonData } from '../../data/index.ts';
 import { STAT_KEYS, STAT_LABELS } from '../../domain/stats.ts';
 
@@ -19,6 +19,11 @@ export function categoryLabel(move: MoveData): string {
 export function powerLabel(move: MoveData): string {
   if (move.variablePower) return '変動';
   return move.power > 0 ? String(move.power) : '—';
+}
+
+/** 技の行の右に出す、短い説明。例: 「じめん・物理・100」 */
+export function moveDetailLabel(move: MoveData, data: MasterData, power: string = powerLabel(move)): string {
+  return [data.types.get(move.type)?.name ?? move.type, categoryLabel(move), power].join('・');
 }
 
 /** 性格の選択肢の文字。例: 「ようき(すばやさ↑ とくこう↓)」 */

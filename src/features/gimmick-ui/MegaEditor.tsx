@@ -1,6 +1,6 @@
-// メガシンカの設定欄。
+// メガシンカの設定欄(選ぶ行1つ)。
 
-import SelectField from '../../components/SelectField.tsx';
+import { RowSelect } from '../../components/Rows.tsx';
 import { changeMegaForm } from '../../domain/editIndividual.ts';
 import type { GimmickEditorProps } from './types.ts';
 
@@ -10,12 +10,12 @@ export default function MegaEditor({ individual, species, data, onChange }: Gimm
     ...species.megaForms.map((form) => ({ value: form.id, label: form.name })),
   ];
   return (
-    <SelectField
+    <RowSelect
       label="メガシンカ"
+      sub="選ぶと持ち物も変わります"
       value={individual.gimmicks.mega?.formId ?? ''}
       options={options}
       onChange={(value) => onChange(changeMegaForm(individual, value === '' ? null : value, data))}
-      hint="メガシンカにはメガストーンが必要なので、選ぶと持ち物も一緒に変わります。"
     />
   );
 }

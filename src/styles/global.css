@@ -1,36 +1,77 @@
 /* アプリ全体で使う見た目の決まり。
-   色や大きさは、下の「変数」にまとめてある。変えたいときは変数の値を変える。 */
+   色や大きさは、下の「変数」にまとめてある。変えたいときは変数の値を変える。
+
+   画面の組み立ては、3段だけにする。
+     灰色の背景 → 白い箱(.box) → 行(.row。細い線で区切る)
+   箱の上に小さな見出し(.group-title)を付けて、まとまりを示す。枠の中に枠は入れない。
+
+   部品の見た目は、操作の種類ごとに1つに決めている(同じ見た目なら、同じ操作)。
+     選ぶ行 … 左に項目名、右に今の値と「›」。行全体が押せる(components/Rows.tsx の RowSelect)
+     増減ボタン … 灰色の台に白いボタン「− 値 +」(Stepper)
+     スイッチ … オンかオフかだけのもの(RowSwitch)
+     切り替えボタン … 灰色の台の中で、選んだものだけ白く浮く(Segmented)
+     文字のリンク … 青い文字。補助の操作(.link-button)
+     主ボタン … ブランド色で塗る。1画面に1つ(.button-primary) */
 
 :root {
   /* 色(明るい画面) */
-  --bg: #f4f5f8;
-  --panel: #ffffff;
-  --ink: #1c2030;
-  --muted: #5d6478;
-  --line: #dfe2ea;
-  --accent: #3b4cca;
+  --bg: #edeff4; /* 背景 */
+  --panel: #ffffff; /* 箱 */
+  --ink: #15182a; /* 本文 */
+  --muted: #5a6070; /* 補足の文字(背景・箱の上で 4.5:1 以上) */
+  --faint: #8a90a0; /* 「›」など、飾りに近い印 */
+  --line: #e7e9f0; /* 区切り線 */
+  --track: #e8eaf0; /* 切り替えボタン・増減ボタンの灰色の台 */
+  --accent: #3b4cca; /* ブランド・主ボタン */
   --accent-ink: #ffffff;
-  --accent-soft: #e9ecfb;
-  --up: #c0392b; /* 性格で上がる能力 */
-  --down: #2166c4; /* 性格で下がる能力 */
-  --ok: #1c7c4c;
-  --warn: #a15c00;
+  --link: #2f3fb8; /* 押せる文字 */
+  --accent-soft: #e3e7fb; /* 選んでいるタブの印、押せる小さなボタンの台 */
+  --up: #c4320a; /* 性格で上がる能力 */
+  --down: #1f55b8; /* 性格で下がる能力 */
+  --ok: #067647; /* 問題なし */
+  --ok-soft: #e9f8ef;
+  --warn: #93370d;
   --warn-soft: #fff4dc;
-  --danger: #b3261e;
+  --danger: #b42318; /* 削除など、元に戻せない操作 */
   --danger-ink: #ffffff;
+  --danger-soft: #fef1f0;
+  --danger-line: #f4b9b3;
   --header: #3b4cca; /* 画面上部の見出しの帯 */
   --header-ink: #ffffff;
-  --bar: #26306b; /* 編集画面の上の帯 */
-  --bar-ink: #ffffff;
-  --bar-warn: #ffd27a;
-  --shadow: rgba(20, 24, 50, 0.22);
+  --result: #232a66; /* ダメージ計算の結果の帯 */
+  --result-ink: #ffffff;
+  --highlight: #fcd34d; /* 確定数など、結果の中で目立たせるもの */
+  --highlight-ink: #3a2a00;
+  --shadow: rgba(20, 24, 50, 0.16);
+  /* 攻撃側・防御側・場の見出しの印(色相だけでなく、明るさも変えてある) */
+  --attack: #1f55b8;
+  --attack-soft: #dce8fc;
+  --defend: #a4521a;
+  --defend-soft: #fde7d6;
+  --field: #454b5a;
+  --field-soft: #e4e6ec;
+
+  /* 文字の大きさ。画面のどこでも、この中から選ぶ */
+  --fs-title: 22px; /* 一覧の画面名(「個体」「チーム」「設定」) */
+  --fs-bar: 17px; /* 編集画面の上の帯の画面名 */
+  --fs-name: 18px; /* ポケモン・チームの名前 */
+  --fs-body: 16px; /* 行の項目名・値、ボタン、入力欄 */
+  --fs-num: 20px; /* 主要な数値(実数値など) */
+  --fs-result: 26px; /* ダメージ計算の結果の数値 */
+  --fs-compact: 15px; /* 3列に並べる短い名前(チームのメンバー) */
+  --fs-sub: 13px; /* 補足、箱の下の説明、箱の見出し */
+  --fs-small: 12px; /* 表の見出し、タブの名前 */
 
   /* 大きさ */
-  --radius: 12px;
-  --gap: 12px;
-  --tap: 40px; /* 指で押す部品の最小の高さ */
-  --nav-height: 56px;
-  --main-pad-block: 12px; /* 本文の上下の余白 */
+  --radius: 14px; /* 箱の角 */
+  --radius-control: 10px; /* ボタン・入力欄の角 */
+  --row-h: 52px; /* 行の最小の高さ */
+  --row-pad: 16px; /* 行の左右の余白 */
+  --tap: 44px; /* 指で押す部品の最小の大きさ */
+  --gap: 12px; /* 箱と箱のあいだ */
+  --group-gap: 24px; /* 見出しのあるまとまりの前のあいだ */
+  --nav-height: 60px;
+  --main-pad-block: 16px; /* 本文の上下の余白 */
   --main-pad-inline: 16px; /* 本文の左右の余白 */
 
   /* 画面上部の見出しの帯の高さ。
@@ -44,7 +85,7 @@
   font-family:
     system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 /* 暗い画面の色。
@@ -57,23 +98,36 @@
     --panel: #1c1f2b;
     --ink: #e8eaf2;
     --muted: #a3aabd;
-    --line: #303546;
+    --faint: #7d8499;
+    --line: #2c3142;
+    --track: #2a2e3d;
     --accent: #8f9cff;
     --accent-ink: #10121a;
-    --accent-soft: #252a45;
+    --link: #a9b3ff;
+    --accent-soft: #2a3058;
     --up: #ff8a7a;
     --down: #7fb2ff;
     --ok: #62d39a;
+    --ok-soft: #12291d;
     --warn: #f0b860;
     --warn-soft: #33290f;
     --danger: #ff9a92;
     --danger-ink: #2a0e0c;
+    --danger-soft: #2f1716;
+    --danger-line: #6b2b27;
     --header: #2a3580;
     --header-ink: #ffffff;
-    --bar: #34407f;
-    --bar-ink: #ffffff;
-    --bar-warn: #ffd27a;
+    --result: #2a3270;
+    --result-ink: #ffffff;
+    --highlight: #fcd34d;
+    --highlight-ink: #3a2a00;
     --shadow: rgba(0, 0, 0, 0.5);
+    --attack: #8fb4ff;
+    --attack-soft: #1d2c4d;
+    --defend: #f2a46b;
+    --defend-soft: #3a2616;
+    --field: #c2c7d4;
+    --field-soft: #2c303d;
     color-scheme: dark;
   }
 }
@@ -83,23 +137,36 @@
   --panel: #1c1f2b;
   --ink: #e8eaf2;
   --muted: #a3aabd;
-  --line: #303546;
+  --faint: #7d8499;
+  --line: #2c3142;
+  --track: #2a2e3d;
   --accent: #8f9cff;
   --accent-ink: #10121a;
-  --accent-soft: #252a45;
+  --link: #a9b3ff;
+  --accent-soft: #2a3058;
   --up: #ff8a7a;
   --down: #7fb2ff;
   --ok: #62d39a;
+  --ok-soft: #12291d;
   --warn: #f0b860;
   --warn-soft: #33290f;
   --danger: #ff9a92;
   --danger-ink: #2a0e0c;
+  --danger-soft: #2f1716;
+  --danger-line: #6b2b27;
   --header: #2a3580;
   --header-ink: #ffffff;
-  --bar: #34407f;
-  --bar-ink: #ffffff;
-  --bar-warn: #ffd27a;
+  --result: #2a3270;
+  --result-ink: #ffffff;
+  --highlight: #fcd34d;
+  --highlight-ink: #3a2a00;
   --shadow: rgba(0, 0, 0, 0.5);
+  --attack: #8fb4ff;
+  --attack-soft: #1d2c4d;
+  --defend: #f2a46b;
+  --defend-soft: #3a2616;
+  --field: #c2c7d4;
+  --field-soft: #2c303d;
   color-scheme: dark;
 }
 
@@ -139,20 +206,18 @@ body {
   background: var(--bg);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
 h2,
+h3,
 p,
 dl,
 dd,
-ul {
+ul,
+ol {
   margin: 0;
-}
-
-h2 {
-  font-size: 1.05rem;
-  line-height: 1.4;
 }
 
 button,
@@ -161,6 +226,14 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 /* 入力欄の文字は 16px 以上にする。
@@ -177,81 +250,456 @@ textarea {
   outline-offset: 2px;
 }
 
-/* ----- カード(白い箱) ----- */
+/* アイコン(Lucide)。縮まないようにする */
+.icon {
+  flex: none;
+}
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px;
+/* 画面には出さず、読み上げソフトにだけ伝える文字 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* ----- 画面の並び ----- */
+
+.page {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
 }
 
-.card-heading {
+/* 一覧の画面の上: 画面名・件数・主ボタン */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+}
+
+.page-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.count {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-head .count {
+  flex: 1;
+}
+
+/* ----- まとまり(見出し + 白い箱 + 箱の下の説明) ----- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 見出しのあるまとまりは、前のまとまりと少し離す */
+.page > .group:has(> .group-head) {
+  margin-top: calc(var(--group-gap) - var(--gap));
+}
+
+.page > .group:first-child,
+.page > .screen-bar + .group,
+.page > .screen-bar + .banner + .group {
+  margin-top: 0;
+}
+
+.group-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 24px;
+  padding: 0 4px;
 }
 
-/* ----- 入力欄 ----- */
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
 
-.field {
+.group-head .link-button {
+  margin: -10px -4px;
+  padding: 0 4px;
+}
+
+.group-note {
+  padding: 0 4px;
+  font-size: var(--fs-sub);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.box {
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ----- 行 ----- */
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--row-h);
+  padding: 8px var(--row-pad);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+.box > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+}
+
+.row-label {
   min-width: 0;
 }
 
-.field-label {
-  font-size: 0.85rem;
+.row-sub {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.row-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+  color: var(--muted);
+}
+
+.row-value-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.row-chevron {
+  color: var(--faint);
+}
+
+/* 行の頭の番号(技1〜4、チームの並び) */
+.row-number {
+  flex: none;
+  width: 20px;
+  font-size: var(--fs-sub);
   font-weight: 600;
   color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-.field-control {
+/* 押せる行(button で作るもの) */
+button.row {
   width: 100%;
-  min-height: var(--tap);
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-.field-hint {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-/* ----- ボタン ----- */
-
-.button-quiet {
-  min-height: 32px;
-  padding: 2px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
   background: transparent;
-  font-size: 0.8rem;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
+  text-align: left;
 }
 
-.button-quiet:disabled {
+.box > button.row:first-child {
+  border-top: none;
+}
+
+/* 行の中の、主要な数値 */
+.row-big-number {
+  font-size: var(--fs-num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* 選ぶ行: 本物の選択欄を、透明にして行全体に重ねる。
+   行のどこを押しても選択欄が開く(iPhone では下から選ぶ欄が出る) */
+.row-select-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.row-select-native:disabled {
+  cursor: default;
+}
+
+.row:has(.row-select-native:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* 行の中の入力欄(ニックネーム、チーム名、HP)。枠を付けず、右寄せにする */
+.row-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: right;
+  color: var(--ink);
+}
+
+.row-input::placeholder {
+  color: var(--faint);
+}
+
+.row-input:focus-visible {
+  outline: none;
+}
+
+.row:has(.row-input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* 箱の中の、行ではない部分(残りポイントの表示など) */
+.box-section {
+  padding: 12px var(--row-pad);
+}
+
+/* ----- スイッチ ----- */
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--track);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  transform: translateX(20px);
+}
+
+.switch:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.button-primary,
-.button-danger {
-  min-height: var(--tap);
-  padding: 4px 16px;
-  border: none;
-  border-radius: 999px;
-  font-weight: 700;
+label.row {
   cursor: pointer;
+}
+
+/* ----- 切り替えボタン(2〜5つから1つ選ぶ) ----- */
+
+.segmented {
+  display: flex;
+  min-width: 0;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-control);
+  background: var(--track);
+}
+
+.segmented-option {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  min-height: 38px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.segmented-option[aria-checked='true'] {
+  background: var(--panel);
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* アイコン付き(天気・フィールド) */
+.segmented-option.has-icon {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-small);
+}
+
+/* 台の内側のボタン(切り替え・増減)は 38px だが、台の余白まで押せるようにして 44px にする */
+.segmented-option::after,
+.stepper-button::after {
+  content: '';
+  position: absolute;
+  inset: -3px 0;
+}
+
+/* 行の右に置く小さな切り替えボタン(性格補正の 0.9 / 1.0 / 1.1) */
+.row:not(.row-stack) .segmented {
+  flex: none;
+  width: 156px;
+}
+
+/* 行の下いっぱいに置く切り替えボタン(対戦形式・天気・フィールド) */
+.row-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.row-stack > .segmented {
+  width: auto;
+}
+
+.row-stack-label {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ----- 増減ボタン(− 値 +) ----- */
+
+.stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--track);
+}
+
+.stepper-button {
+  position: relative;
+  width: 40px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--link);
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+.stepper-button:disabled {
+  background: transparent;
+  color: var(--faint);
+  box-shadow: none;
+}
+
+.stepper-input {
+  width: 48px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  /* 数値入力欄の小さな上下ボタンを消す(− と + のボタンがあるため) */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepper-input:focus {
+  background: var(--panel);
+}
+
+.stepper-input::-webkit-outer-spin-button,
+.stepper-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.stepper-output {
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-body);
+}
+
+/* ----- ボタン ----- */
+
+.button-primary,
+.button-danger,
+.button-secondary {
+  min-height: var(--tap);
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-body);
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -265,45 +713,248 @@ textarea {
   color: var(--danger-ink);
 }
 
-.button-primary:disabled {
-  opacity: 0.45;
-  cursor: default;
+.button-secondary {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px var(--line) inset;
 }
 
-/* ----- お知らせ・確認 ----- */
+.button-primary:disabled,
+.button-danger:disabled {
+  opacity: 0.45;
+}
 
-.notice {
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+/* 画面の幅いっぱいの大きなボタン(読み込みの実行など) */
+.button-block {
+  width: 100%;
+  min-height: 52px;
+}
+
+/* 文字だけのボタン(「やめる」など、主ボタンの下に置く取り消し) */
+.button-text {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+
+/* 文字のリンク(補助の操作) */
+.link-button {
+  min-height: var(--tap);
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.link-button:disabled {
+  color: var(--faint);
+}
+
+/* 押せる小さなボタン(上へ・下へ・追加)。薄い青の台 */
+.soft-button {
+  flex: none;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--link);
+}
+
+.soft-button.is-icon {
+  padding: 0;
+}
+
+.soft-button:disabled {
+  background: transparent;
+  color: var(--faint);
+}
+
+/* 赤いアイコンだけのボタン(メンバーを外す) */
+.danger-icon-button {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* 箱の下の端に並ぶ操作(複製・削除など)。縦線で区切る */
+.action-bar {
+  display: flex;
+}
+
+.action-bar > button {
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-body);
+  color: var(--link);
+}
+
+.action-bar > button + button {
+  border-left: 1px solid var(--line);
+}
+
+.action-bar > .action-icon {
+  flex: 0 0 56px;
+}
+
+.action-bar > .action-danger {
+  color: var(--danger);
+}
+
+.action-bar > button:disabled {
+  color: var(--faint);
+  opacity: 0.6;
+}
+
+/* ----- 削除の確認(別の窓ではなく、対象の箱の中に出す) ----- */
+
+.box > .confirm {
+  border-top-color: var(--danger-line);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px var(--row-pad) var(--row-pad);
+  background: var(--danger-soft);
+}
+
+.confirm-text {
+  display: flex;
+  gap: 8px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--danger);
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.box:has(> .confirm) {
+  box-shadow: 0 0 0 2px var(--danger-line);
+}
+
+/* ----- お知らせの帯(問題なし・注意) ----- */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px var(--row-pad);
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.banner .icon {
+  margin-top: 1px;
+}
+
+.banner-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.banner-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.banner-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.banner-body {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.notice-warn {
-  background: var(--warn-soft);
-  color: var(--warn);
+.banner ul {
+  padding-left: 1.2em;
 }
 
-.notice-ok {
-  background: var(--accent-soft);
-  color: var(--ok);
-}
-
-.notice-plain {
-  border: 1px solid var(--line);
-}
-
-.notice-actions {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+/* ----- 何もないとき・読み込み中 ----- */
 
 .empty {
+  padding: 20px var(--row-pad);
+  font-size: var(--fs-body);
+  line-height: 1.6;
   color: var(--muted);
+  text-align: center;
+}
+
+/* ----- 検索の欄(白い箱の形) ----- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--row-h);
+  padding: 0 var(--row-pad);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: var(--faint);
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ----- タイプの表示 ----- */
@@ -311,25 +962,23 @@ textarea {
 .type-chips {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 10px;
 }
 
 .type-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 1px 10px 1px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.85rem;
+  gap: 5px;
+  font-size: var(--fs-sub);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 /* 名前の左に、タイプごとの色の丸を付ける */
 .type-chip::before {
   content: '';
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--type-color, var(--muted));
 }
@@ -353,96 +1002,80 @@ textarea {
 .type-chip[data-type='dark'] { --type-color: #5a5366; }
 .type-chip[data-type='fairy'] { --type-color: #ec8fe6; }
 
-/* ----- 編集画面の上の帯(一覧へ戻る・状態・保存) -----
-   スクロールしても画面の上に残る。下を流れるカードと見分けがつくように、
-   画面の端から端まで届く、色の付いた帯にして、下に影を付ける。 */
+/* ----- 編集画面の上の帯(戻る・画面名・状態・保存) -----
+   スクロールしても、見出しの帯のすぐ下に残る */
 
-.page-bar {
+.screen-bar {
   position: sticky;
-  top: var(--appbar-total); /* 画面上部の見出しの帯のすぐ下で止まる */
+  top: var(--appbar-total);
   z-index: 5;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-height: 56px;
   /* 親(.app-main)の左右と上の余白を打ち消して、端まで広げる */
   margin: calc(-1 * var(--main-pad-block)) calc(-1 * var(--main-pad-inline)) 0;
-  padding: 8px var(--main-pad-inline);
-  background: var(--bar);
-  color: var(--bar-ink);
+  padding: 6px 12px 6px 6px;
+  background: var(--panel);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 4px 12px var(--shadow);
+  box-shadow: 0 2px 8px var(--shadow);
 }
 
-.page-bar .button-quiet {
-  border-color: currentColor;
-  color: inherit;
+.screen-bar-back {
+  justify-self: start;
+  min-height: var(--tap);
+  padding: 0 8px 0 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-body);
+  color: var(--link);
+  white-space: nowrap;
 }
 
-.page-bar-title {
-  flex: 1;
-  min-width: 0;
+.screen-bar-title {
+  max-width: 46vw;
+  font-size: var(--fs-bar);
   font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.page-bar-status {
-  flex: 1;
-  min-width: 0;
-  text-align: right;
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.page-bar-title + .page-bar-status {
-  flex: none;
-}
-
-.page-bar-status[data-kind='dirty'],
-.page-bar-status[data-kind='error'] {
-  color: var(--bar-warn);
-}
-
-/* ----- 一覧の行 ----- */
-
-.plain-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.individual-list {
-  list-style: none;
-  padding: 0;
-}
-
-.list-page > .plain-list {
-  display: grid;
-  gap: var(--gap);
-}
-
-.row-actions,
-.individual-actions {
+.screen-bar-end {
+  justify-self: end;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
 }
 
-.row-actions-spacer {
-  flex: 1;
+.screen-bar-status {
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.button-icon {
-  min-width: var(--tap);
-  min-height: var(--tap);
-  padding: 0;
-  font-size: 1rem;
+.screen-bar-status[data-kind='dirty'] {
+  color: var(--warn);
 }
 
-/* ----- 個体の要約 ----- */
+.screen-bar-status[data-kind='error'] {
+  color: var(--danger);
+}
+
+.screen-bar .button-primary {
+  padding: 0 16px;
+}
+
+/* ----- 個体の要約(一覧・チームで使う) ----- */
 
 .summary {
   display: flex;
@@ -455,64 +1088,152 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 2px 10px;
 }
 
 .summary-name {
+  font-size: var(--fs-name);
   font-weight: 700;
-  font-size: 1.05rem;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .summary-sub {
-  font-size: 0.85rem;
+  font-size: var(--fs-sub);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .summary-stats {
+  font-size: var(--fs-body);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-h3 {
-  margin: 0;
-}
+/* ----- ポケモンを選ぶ画面(全面に重ねる) ----- */
 
-/* ----- 横に並んだ選択肢から1つを選ぶ部品 ----- */
-
-.segmented {
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: flex;
-  min-width: 0;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 999px;
-  background: var(--accent-soft);
+  flex-direction: column;
+  background: var(--bg);
 }
 
-.segmented-option {
+.sheet .screen-bar {
+  position: static;
+  margin: 0;
+  padding-top: calc(6px + var(--safe-top) + var(--top-extra));
+}
+
+.sheet-search {
+  padding: 12px var(--main-pad-inline) 8px;
+}
+
+.sheet-list {
   flex: 1;
-  min-width: 0;
-  min-height: 34px;
-  padding: 0 4px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  cursor: pointer;
+  overflow-y: auto;
+  padding: 4px var(--main-pad-inline) calc(16px + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
 }
 
-.segmented-option[aria-checked='true'] {
-  background: var(--panel);
+.sheet-option[aria-selected='true'] .row-label {
+  color: var(--link);
   font-weight: 700;
-  box-shadow: 0 1px 3px var(--shadow);
 }
 
-/* ----- ポケモンを選ぶ部品(絞り込みの欄 + 選択欄) ----- */
+.sheet-option-check {
+  color: var(--link);
+}
 
-.picker {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+/* ポケモンの行: 行全体が「ポケモンを選ぶ」画面を開くボタン */
+.pokemon-row {
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.pokemon-row-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+}
+
+.pokemon-row-label,
+.pokemon-row .row-main {
+  pointer-events: none;
+}
+
+.pokemon-row-label {
+  flex: none;
+  width: 84px;
+  padding-top: 3px;
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+.pokemon-row-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pokemon-row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+/* 行の上に重ねたボタンより手前に出すもの(タイプを変えるボタンなど) */
+.row-front {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----- 一覧の箱(個体・チーム) ----- */
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* 箱の上の部分(押すと編集画面が開く) */
+.card-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
+  padding: 14px var(--row-pad);
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.card-main .row-chevron {
+  margin-left: -4px;
+}
+
+.summary-missing {
+  color: var(--warn);
+}
+
+/* ----- 技の名前と説明(個体の編集・ダメージ計算) ----- */
+
+.move-name {
+  font-weight: 700;
+}
+
+.move-name.is-empty {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.move-detail {
+  font-size: var(--fs-sub);
+  white-space: nowrap;
 }

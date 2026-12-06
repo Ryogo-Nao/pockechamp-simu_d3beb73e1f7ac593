@@ -28,15 +28,17 @@
 }
 
 .app-title {
-  font-size: 1.05rem;
+  font-size: var(--fs-bar);
+  font-weight: 700;
   line-height: 1.4;
 }
 
 .app-badge {
   padding: 0 8px;
-  border: 1px solid currentColor;
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
 }
 
 .app-main {
@@ -46,16 +48,10 @@
   margin: 0 auto;
   padding: var(--main-pad-block) var(--main-pad-inline);
   /* スマホでは下にタブがあるので、その分だけ余白を空ける */
-  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px);
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-}
-
-.app-footer {
-  padding: 4px 2px;
-  font-size: 0.75rem;
-  color: var(--muted);
 }
 
 /* スマホ: 画面の下に固定するタブ */
@@ -66,40 +62,51 @@
   bottom: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 0 4px env(safe-area-inset-bottom);
   background: var(--panel);
   border-top: 1px solid var(--line);
 }
 
 .app-nav-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   padding: 0 2px;
   border: none;
   background: transparent;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
   white-space: nowrap;
   color: var(--muted);
-  cursor: pointer;
+}
+
+/* 選んでいるタブは、アイコンを薄い青の楕円で囲む */
+.app-nav-icon {
+  width: 56px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
 }
 
 .app-nav-button[aria-current='page'] {
-  color: var(--accent);
+  color: var(--link);
   font-weight: 700;
-  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.app-nav-button[aria-current='page'] .app-nav-icon {
+  background: var(--accent-soft);
 }
 
 /* 画面が広いとき(PC・タブレット横): タブを見出しのすぐ下に置く */
 @media (min-width: 800px) {
   .app-main {
     order: 3;
-    --main-pad-block: 16px;
-  }
-
-  /* 広い画面では、帯を本文の幅に合わせて角を丸める */
-  .page-bar {
-    margin-inline: 0;
-    border-radius: 0 0 var(--radius) var(--radius);
+    max-width: 720px;
   }
 
   .app-nav {
@@ -109,17 +116,24 @@
     justify-content: center;
     gap: 4px;
     height: auto;
-    padding: 0 16px;
+    padding: 4px 16px;
     border-top: none;
     border-bottom: 1px solid var(--line);
   }
 
   .app-nav-button {
-    padding: 10px 18px;
-    font-size: 0.9rem;
+    flex-direction: row;
+    gap: 6px;
+    padding: 6px 14px 6px 6px;
+    font-size: 15px;
   }
 
-  .app-nav-button[aria-current='page'] {
-    box-shadow: inset 0 -3px 0 var(--accent);
+  .app-nav-icon {
+    width: 40px;
+  }
+
+  .screen-bar {
+    margin-inline: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
   }
 }

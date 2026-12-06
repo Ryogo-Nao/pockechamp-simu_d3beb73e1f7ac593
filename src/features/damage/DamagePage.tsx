@@ -3,7 +3,8 @@
 // この画面は「入力を集めて、calcDamage を呼び、結果を表示する」だけ。
 // 計算の決まりは src/calc/damage/ にあり、ここには書かない。
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ArrowUpDown, CloudFog, CloudRain, CloudSun, Leaf, Minus, Radio, Snowflake, Sun, Tornado, Zap } from 'lucide-react';
 import {
   makeCombatant,
   type Combatant,
@@ -16,15 +17,14 @@ import { calcHazardDamage } from '../../calc/hazards.ts';
 import { calcDamage, type DamageResult } from '../../calc/damage/pipeline.ts';
 import { UNSUPPORTED_ABILITY_IDS } from '../../calc/damage/rules/index.ts';
 import Segmented from '../../components/Segmented.tsx';
-import SelectField from '../../components/SelectField.tsx';
+import { Group, RowSelect, RowSwitch } from '../../components/Rows.tsx';
 import Stepper from '../../components/Stepper.tsx';
-import TypeChips from '../../components/TypeChips.tsx';
 import type { MasterData, MoveData, RegulationData } from '../../data/index.ts';
 import { requireSpecies } from '../../domain/editIndividual.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { usableGimmickIds } from '../../gimmicks/registry.ts';
 import { listIndividuals } from '../../storage/individuals.ts';
-import { categoryLabel, powerLabel } from '../individuals/labels.ts';
+import { moveDetailLabel, powerLabel } from '../individuals/labels.ts';
 import CombatantPanel from './CombatantPanel.tsx';
 import './damage.css';
 import type { DamageState, SideState } from './state.ts';
@@ -52,9 +52,59 @@ function hitCountOptions(move: MoveData): number[] {
 const WEATHER_SHORT: Record<WeatherId, string> = { sun: 'はれ', rain: 'あめ', sand: 'すな', snow: 'ゆき' };
 const TERRAIN_SHORT: Record<TerrainId, string> = { electric: 'エレキ', grassy: 'グラス', psychic: 'サイコ', misty: 'ミスト' };
 
+/** 天気・フィールドの切り替えボタンに付けるアイコン(サイコは念の波紋を表す) */
+const iconProps = { className: 'icon', size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const;
+const NONE_ICON = <Minus {...iconProps} />;
+const WEATHER_ICONS: Record<WeatherId, ReactNode> = {
+  sun: <Sun {...iconProps} />,
+  rain: <CloudRain {...iconProps} />,
+  sand: <Tornado {...iconProps} />,
+  snow: <Snowflake {...iconProps} />,
+};
+const TERRAIN_ICONS: Record<TerrainId, ReactNode> = {
+  electric: <Zap {...iconProps} />,
+  grassy: <Leaf {...iconProps} />,
+  psychic: <Radio {...iconProps} />,
+  misty: <CloudFog {...iconProps} />,
+};
+
+/** 画面の上の切り替えで飛ぶ先 */
+const SECTIONS = [
+  { id: 'damage-attacker', label: '攻撃側' },
+  { id: 'damage-defender', label: '防御側' },
+  { id: 'damage-field', label: '場' },
+] as const;
+
+/** いまどの区切りを見ているか。画面の上のほうにある見出しのうち、いちばん下のもの */
+function useCurrentSection(): [string, (id: string) => void] {
+  const [current, setCurrent] = useState<string>(SECTIONS[0].id);
+  useEffect(() => {
+    const onScroll = () => {
+      const line = 160; // 見出しの帯と切り替えの下あたり
+      let found: string = SECTIONS[0].id;
+      for (const section of SECTIONS) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= line) found = section.id;
+      }
+      // いちばん下までスクロールしたら、最後の区切りにする
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) found = SECTIONS[SECTIONS.length - 1].id;
+      setCurrent(found);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const jump = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setCurrent(id);
+  };
+  return [current, jump];
+}
+
 const percent = (value: number) => `${(Math.floor(value * 10) / 10).toFixed(1)}%`;
 
 export default function DamagePage({ data, regulation, state, onChange }: Props) {
+  const [currentSection, jumpTo] = useCurrentSection();
   // 保存してある個体(呼び出しの候補)。読み込めなくても、この画面で作って計算はできる
   const [savedIndividuals, setSavedIndividuals] = useState<Individual[]>([]);
   useEffect(() => {
@@ -175,11 +225,8 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
   }
 
   const setConditions = (patch: Partial<DamageConditions>) => onChange({ ...state, conditions: { ...conditions, ...patch } });
-  const check = (label: string, checked: boolean, onToggle: (value: boolean) => void, disabled = false) => (
-    <label className="check">
-      <input type="checkbox" checked={checked} disabled={disabled} onChange={(event) => onToggle(event.target.checked)} />
-      {label}
-    </label>
+  const toggle = (label: string, checked: boolean, onToggle: (value: boolean) => void) => (
+    <RowSwitch label={label} checked={checked} onChange={onToggle} />
   );
 
   // いまの技で、計算に使う能力。攻撃側は こうげき か とくこう(ボディプレス は ぼうぎょ)、防御側は ぼうぎょ か とくぼう
@@ -188,138 +235,170 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
   const defenseKey = usedMove?.overrideDefensiveStat === 'def' || usedMove?.category !== 'special' ? 'def' : 'spd';
 
   return (
-    <div className="damage-page">
-      <div className="damage-columns">
-        <CombatantPanel
-          role="attacker"
-          data={data}
-          regulation={regulation}
-          side={attacker}
-          battler={attackerCombatant.battler}
-          savedIndividuals={savedIndividuals}
-          statKey={attackKey}
-          onChange={(next) => onChange({ ...state, attacker: next })}
-          afterPokemon={
-            <div className="move-slot">
-              <SelectField
-                label="技"
-                value={move?.id ?? ''}
-                groups={[
-                  { label: 'この個体の技', options: ownMoves.map((candidate) => ({ value: candidate.id, label: candidate.name })) },
-                  { label: ownMoves.length > 0 ? 'そのほかの覚える技' : '覚える技', options: otherMoves.map((candidate) => ({ value: candidate.id, label: candidate.name })) },
-                ].filter((group) => group.options.length > 0)}
-                onChange={(value) => onChange({ ...state, moveId: value })}
-              />
-              {move && (
-                <p className="move-detail">
-                  <TypeChips typeIds={[first?.detail.move.type ?? move.type]} data={data} />
-                  <span>{categoryLabel(usedMove ?? move)}</span>
-                  <span>
-                    威力 <strong>{first && first.detail.power > 0 ? first.detail.power : powerLabel(move)}</strong>
-                  </span>
-                </p>
-              )}
-              {usedMove?.overrideOffensivePokemon === 'target' && <p className="field-hint">この技は、相手の こうげき で計算します。</p>}
-              {hitOptions.length > 1 && (
-                <SelectField
-                  label="当たる回数"
-                  value={String(hitCount)}
-                  options={hitOptions.map((count) => ({ value: String(count), label: `${count}回` }))}
-                  onChange={(value) => onChange({ ...state, multiHitCount: Number(value) })}
-                />
-              )}
-            </div>
-          }
-        >
-          {check('急所', conditions.isCritical, (value) => setConditions({ isCritical: value }))}
-          {check('てだすけ', conditions.helpingHand, (value) => setConditions({ helpingHand: value }))}
-          {canFlashFire && check('もらいび発動', conditions.flashFire, (value) => setConditions({ flashFire: value }))}
-        </CombatantPanel>
+    <div className="page damage-page">
+      {/* 縦に長いので、上に「区切りへ飛ぶ」切り替えを置く */}
+      <nav className="damage-tabs" aria-label="区切りへ移動">
+        <div className="segmented">
+          {SECTIONS.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className="segmented-option"
+              aria-current={currentSection === section.id ? 'location' : undefined}
+              onClick={() => jumpTo(section.id)}
+            >
+              {section.label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
-        <CombatantPanel
-          role="defender"
-          data={data}
-          regulation={regulation}
-          side={defender}
-          battler={defenderCombatant.battler}
-          savedIndividuals={savedIndividuals}
-          statKey={defenseKey}
-          onChange={(next) => onChange({ ...state, defender: next })}
-        >
-          {check('リフレクター', conditions.reflect, (value) => setConditions({ reflect: value }))}
-          {check('ひかりのかべ', conditions.lightScreen, (value) => setConditions({ lightScreen: value }))}
-          {check('オーロラベール', conditions.auroraVeil, (value) => setConditions({ auroraVeil: value }))}
-          {check('ステルスロック', state.hazards.stealthRock, (value) => onChange({ ...state, hazards: { ...state.hazards, stealthRock: value } }))}
-          <div className="hazard-spikes">
-            <span>まきびし</span>
-            <Stepper
-              label="まきびしをまいた回数"
-              value={state.hazards.spikes}
-              min={0}
-              max={3}
-              format={(count) => `${count}回`}
-              onChange={(value) => onChange({ ...state, hazards: { ...state.hazards, spikes: value } })}
+      <CombatantPanel
+        role="attacker"
+        id="damage-attacker"
+        data={data}
+        regulation={regulation}
+        side={attacker}
+        battler={attackerCombatant.battler}
+        savedIndividuals={savedIndividuals}
+        statKey={attackKey}
+        onChange={(next) => onChange({ ...state, attacker: next })}
+        afterPokemon={
+          <Group title="技" note={usedMove?.overrideOffensivePokemon === 'target' ? 'この技は、相手の こうげき で計算します。' : undefined}>
+            <RowSelect
+              label={<span className="move-name">{move?.name ?? '選んでください'}</span>}
+              ariaLabel="技"
+              display={
+                move ? (
+                  <span className="move-detail">
+                    {moveDetailLabel(usedMove ?? move, data, first && first.detail.power > 0 ? String(first.detail.power) : powerLabel(move))}
+                  </span>
+                ) : (
+                  ''
+                )
+              }
+              value={move?.id ?? ''}
+              groups={[
+                { label: 'この個体の技', options: ownMoves.map((candidate) => ({ value: candidate.id, label: candidate.name })) },
+                { label: ownMoves.length > 0 ? 'そのほかの覚える技' : '覚える技', options: otherMoves.map((candidate) => ({ value: candidate.id, label: candidate.name })) },
+              ].filter((group) => group.options.length > 0)}
+              onChange={(value) => onChange({ ...state, moveId: value })}
+            />
+            {hitOptions.length > 1 && (
+              <RowSelect
+                label="当たる回数"
+                value={String(hitCount)}
+                options={hitOptions.map((count) => ({ value: String(count), label: `${count}回` }))}
+                onChange={(value) => onChange({ ...state, multiHitCount: Number(value) })}
+              />
+            )}
+          </Group>
+        }
+      >
+        {toggle('急所', conditions.isCritical, (value) => setConditions({ isCritical: value }))}
+        {toggle('てだすけ', conditions.helpingHand, (value) => setConditions({ helpingHand: value }))}
+        {canFlashFire && toggle('もらいび発動', conditions.flashFire, (value) => setConditions({ flashFire: value }))}
+      </CombatantPanel>
+
+      <CombatantPanel
+        role="defender"
+        id="damage-defender"
+        data={data}
+        regulation={regulation}
+        side={defender}
+        battler={defenderCombatant.battler}
+        savedIndividuals={savedIndividuals}
+        statKey={defenseKey}
+        onChange={(next) => onChange({ ...state, defender: next })}
+      >
+        {toggle('リフレクター', conditions.reflect, (value) => setConditions({ reflect: value }))}
+        {toggle('ひかりのかべ', conditions.lightScreen, (value) => setConditions({ lightScreen: value }))}
+        {toggle('オーロラベール', conditions.auroraVeil, (value) => setConditions({ auroraVeil: value }))}
+        {toggle('ステルスロック', state.hazards.stealthRock, (value) => onChange({ ...state, hazards: { ...state.hazards, stealthRock: value } }))}
+        <div className="row">
+          <span className="row-label row-main">まきびし</span>
+          <Stepper
+            label="まきびしをまいた回数"
+            value={state.hazards.spikes}
+            min={0}
+            max={3}
+            format={(count) => `${count}回`}
+            onChange={(value) => onChange({ ...state, hazards: { ...state.hazards, spikes: value } })}
+          />
+        </div>
+        {(state.hazards.stealthRock || state.hazards.spikes > 0) && (
+          <div className="box-section hazard-result" aria-live="polite">
+            <p>
+              登場時のダメージ <strong>{hazardDamage.total}</strong>({percent((hazardDamage.total / maxHp) * 100)})
+            </p>
+            <p className="row-sub">
+              {state.hazards.stealthRock && `ステルスロック ${hazardDamage.stealthRock}`}
+              {state.hazards.stealthRock && state.hazards.spikes > 0 && ' + '}
+              {state.hazards.spikes > 0 && `まきびし ${hazardDamage.spikes}${hazardDamage.spikes === 0 ? '(浮いているので受けない)' : ''}`}
+              {' → '}残りHP {hpAfterHazards} / {maxHp}
+            </p>
+          </div>
+        )}
+      </CombatantPanel>
+
+      <div className="side" data-role="field">
+        <h2 className="side-title" id="damage-field">
+          <span className="side-badge" aria-hidden="true">
+            <CloudSun className="icon" size={18} strokeWidth={2.25} />
+          </span>
+          場
+        </h2>
+        <Group>
+          <div className="row row-stack">
+            <span className="row-stack-label">対戦形式</span>
+            <Segmented
+              label="対戦形式"
+              value={conditions.isDoubles ? 'doubles' : 'singles'}
+              options={[
+                { value: 'singles', label: 'シングル' },
+                { value: 'doubles', label: 'ダブル' },
+              ]}
+              onChange={(value) => setConditions({ isDoubles: value === 'doubles' })}
             />
           </div>
-          {(state.hazards.stealthRock || state.hazards.spikes > 0) && (
-            <p className="hazard-result" aria-live="polite">
-              登場時のダメージ: <strong>{hazardDamage.total}</strong>({percent((hazardDamage.total / maxHp) * 100)})
-              <br />
-              <span className="summary-sub">
-                {state.hazards.stealthRock && `ステルスロック ${hazardDamage.stealthRock}`}
-                {state.hazards.stealthRock && state.hazards.spikes > 0 && ' + '}
-                {state.hazards.spikes > 0 && `まきびし ${hazardDamage.spikes}${hazardDamage.spikes === 0 ? '(浮いているので受けない)' : ''}`}
-                {' → '}残りHP {hpAfterHazards} / {maxHp}
-              </span>
-            </p>
-          )}
-        </CombatantPanel>
-
-        <section className="card combatant" data-role="field">
-          <div className="card-heading">
-            <h2>その他</h2>
-            <button type="button" className="button-quiet" onClick={() => onChange({ ...state, attacker: defender, defender: attacker, moveId: null })}>
-              ⇅ 攻守を入れ替える
-            </button>
+          <div className="row row-stack">
+            <span className="row-stack-label">天気</span>
+            <Segmented
+              label="天気"
+              value={conditions.weather ?? 'none'}
+              options={[
+                { value: 'none', label: 'なし', icon: NONE_ICON },
+                ...(Object.keys(WEATHER_SHORT) as WeatherId[]).map((id) => ({ value: id, label: WEATHER_SHORT[id], icon: WEATHER_ICONS[id] })),
+              ]}
+              onChange={(value) => setConditions({ weather: value === 'none' ? null : (value as WeatherId) })}
+            />
           </div>
-          <div className="calc-rows">
-            <div className="calc-row calc-row-wide">
-              <span className="calc-label">対戦形式</span>
-              <Segmented
-                label="対戦形式"
-                value={conditions.isDoubles ? 'doubles' : 'singles'}
-                options={[
-                  { value: 'singles', label: 'シングル' },
-                  { value: 'doubles', label: 'ダブル' },
-                ]}
-                onChange={(value) => setConditions({ isDoubles: value === 'doubles' })}
-              />
-            </div>
-            <div className="calc-row calc-row-wide">
-              <span className="calc-label">天気</span>
-              <Segmented
-                label="天気"
-                value={conditions.weather ?? 'none'}
-                options={[{ value: 'none', label: 'なし' }, ...(Object.keys(WEATHER_SHORT) as WeatherId[]).map((id) => ({ value: id, label: WEATHER_SHORT[id] }))]}
-                onChange={(value) => setConditions({ weather: value === 'none' ? null : (value as WeatherId) })}
-              />
-            </div>
-            <div className="calc-row calc-row-wide">
-              <span className="calc-label">フィールド</span>
-              <Segmented
-                label="フィールド"
-                value={conditions.terrain ?? 'none'}
-                options={[{ value: 'none', label: 'なし' }, ...(Object.keys(TERRAIN_SHORT) as TerrainId[]).map((id) => ({ value: id, label: TERRAIN_SHORT[id] }))]}
-                onChange={(value) => setConditions({ terrain: value === 'none' ? null : (value as TerrainId) })}
-              />
-            </div>
+          <div className="row row-stack">
+            <span className="row-stack-label">フィールド</span>
+            <Segmented
+              label="フィールド"
+              value={conditions.terrain ?? 'none'}
+              options={[
+                { value: 'none', label: 'なし', icon: NONE_ICON },
+                ...(Object.keys(TERRAIN_SHORT) as TerrainId[]).map((id) => ({ value: id, label: TERRAIN_SHORT[id], icon: TERRAIN_ICONS[id] })),
+              ]}
+              onChange={(value) => setConditions({ terrain: value === 'none' ? null : (value as TerrainId) })}
+            />
           </div>
-          {canSpread && check('範囲技として当てる(0.75倍)', state.spreadEnabled, (value) => onChange({ ...state, spreadEnabled: value }))}
-        </section>
+          {canSpread && toggle('範囲技として当てる(0.75倍)', state.spreadEnabled, (value) => onChange({ ...state, spreadEnabled: value }))}
+        </Group>
+        <button
+          type="button"
+          className="button-secondary button-block swap-button"
+          onClick={() => onChange({ ...state, attacker: defender, defender: attacker, moveId: null })}
+        >
+          <ArrowUpDown className="icon" size={18} aria-hidden="true" />
+          攻守を入れ替える
+        </button>
       </div>
 
       {/* 結果。スマホでは画面の下に固定して、入力を変えながら常に見えるようにする */}
-      <section className="result" aria-live="polite">
+      <section className="result" aria-live="polite" aria-label="計算結果">
         {errorMessage ? (
           <p className="result-stop">{errorMessage}</p>
         ) : !move || !first ? (
@@ -330,18 +409,18 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
           <p className="result-stop">{first.stop.label}</p>
         ) : (
           <>
-            <p className="result-main">
+            <div className="result-main">
               <span className="result-damage">
-                {totalMin} 〜 {totalMax}
+                {totalMin}〜{totalMax}
               </span>
               <span className="result-percent">
-                {percent((totalMin / maxHp) * 100)} 〜 {percent((totalMax / maxHp) * 100)}
+                {percent((totalMin / maxHp) * 100)}〜{percent((totalMax / maxHp) * 100)}
               </span>
               <span className="result-ko">
                 {formatKo(ko)}
                 {hazardDamage.total > 0 ? '(登場時ダメージ込み)' : ''}
               </span>
-            </p>
+            </div>
             <details className="result-details">
               <summary>
                 {move.name}
@@ -356,9 +435,7 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
                       威力 {result.detail.power} / 攻撃 {result.detail.attack} / 防御 {result.detail.defense}
                     </p>
                     <p className="result-rolls">{result.rolls.join(', ')}</p>
-                    {result.detail.modifiers.length > 0 && (
-                      <p>補正: {result.detail.modifiers.map((modifier) => modifier.label).join('、')}</p>
-                    )}
+                    {result.detail.modifiers.length > 0 && <p>補正: {result.detail.modifiers.map((modifier) => modifier.label).join('、')}</p>}
                   </div>
                 ))}
                 <p>

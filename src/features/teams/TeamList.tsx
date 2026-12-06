@@ -1,6 +1,9 @@
 // チームの一覧。
+// 1チームずつ白い箱に入れる。箱の上の部分を押すと編集画面が開き、下の端に並べ替え・複製・削除が並ぶ。
 
 import { useState } from 'react';
+import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from 'lucide-react';
+import { Banner, Chevron, Confirm } from '../../components/Rows.tsx';
 import type { MasterData } from '../../data/index.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { MAX_TEAMS, MAX_TEAM_MEMBERS } from '../../domain/limits.ts';
@@ -31,90 +34,91 @@ export default function TeamList({ data, teams, individuals, onCreate, onEdit, o
   );
 
   return (
-    <div className="list-page">
-      <section className="card">
-        <div className="card-heading">
-          <h2>
-            チーム <span className="count">{teams.length} / {MAX_TEAMS}</span>
-          </h2>
-          <button type="button" className="button-primary" disabled={isFull} onClick={onCreate}>
-            + 新しく作る
-          </button>
-        </div>
-        {isFull && (
-          <p className="notice notice-warn">
-            チームは{MAX_TEAMS}個まで保存できます。新しく作るには、使わないチームを削除してください。
-          </p>
-        )}
-      </section>
+    <div className="page">
+      <div className="page-head">
+        <h2 className="page-title">チーム</h2>
+        <span className="count">
+          {teams.length} / {MAX_TEAMS}
+        </span>
+        <button type="button" className="button-primary" disabled={isFull} onClick={onCreate}>
+          <Plus className="icon" size={20} strokeWidth={2.5} aria-hidden="true" />
+          新しく作る
+        </button>
+      </div>
 
-      {teams.length === 0 && (
-        <section className="card empty">
-          <p>まだチームがありません。「+ 新しく作る」から作成できます。</p>
-        </section>
+      {isFull && (
+        <Banner kind="warn">
+          <p>チームは{MAX_TEAMS}個まで保存できます。新しく作るには、使わないチームを削除してください。</p>
+        </Banner>
       )}
 
-      <ul className="plain-list">
+      {teams.length === 0 && (
+        <div className="box">
+          <p className="empty">まだチームがありません。「新しく作る」から作成できます。</p>
+        </div>
+      )}
+
+      <ul className="plain-list card-list">
         {teams.map((team, index) => {
           const memberNames = team.memberIds.map((id) => nameById.get(id) ?? '(削除された個体)');
+          // 6枠ぶん並べる。空いている枠は「空き」と出す
+          const slots = Array.from({ length: MAX_TEAM_MEMBERS }, (_, slot) => memberNames[slot] ?? null);
           const teamLabel = team.name || '(名前なし)';
           return (
-            <li key={team.id} className="card team-card">
-              <div className="card-heading">
-                <h3 className="team-name">{teamLabel}</h3>
-                <span className="count">
-                  {team.memberIds.length} / {MAX_TEAM_MEMBERS}
+            <li key={team.id} className="box">
+              <button type="button" className="card-main" aria-label={`${teamLabel}を編集`} onClick={() => onEdit(team)}>
+                <span className="summary-head">
+                  <span className="summary-name">{teamLabel}</span>
+                  <span className="count">
+                    {team.memberIds.length} / {MAX_TEAM_MEMBERS}
+                  </span>
+                  <Chevron />
                 </span>
-              </div>
-              <p className="summary-sub">{memberNames.length > 0 ? memberNames.join(' / ') : 'メンバーなし'}</p>
+                {team.memberIds.length === 0 ? (
+                  <span className="summary-sub">メンバーなし</span>
+                ) : (
+                  <span className="team-members" aria-label={`メンバー: ${memberNames.join('、')}`}>
+                    {slots.map((name, slot) => (
+                      <span key={slot} className={name ? 'team-member' : 'team-member is-empty'} aria-hidden="true">
+                        {name ?? '空き'}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </button>
 
               {confirmingDeleteId === team.id ? (
-                <div className="notice notice-warn" role="alertdialog" aria-label="削除の確認">
+                <Confirm
+                  label="削除の確認"
+                  confirmLabel="削除する"
+                  onCancel={() => setConfirmingDeleteId(null)}
+                  onConfirm={() => {
+                    setConfirmingDeleteId(null);
+                    onDelete(team);
+                  }}
+                >
                   <p>チーム「{teamLabel}」を削除しますか? 元に戻せません。メンバーの個体は消えません。</p>
-                  <div className="notice-actions">
-                    <button type="button" className="button-quiet" onClick={() => setConfirmingDeleteId(null)}>
-                      やめる
-                    </button>
-                    <button
-                      type="button"
-                      className="button-danger"
-                      onClick={() => {
-                        setConfirmingDeleteId(null);
-                        onDelete(team);
-                      }}
-                    >
-                      削除する
-                    </button>
-                  </div>
-                </div>
+                </Confirm>
               ) : (
-                <div className="row-actions">
-                  <button
-                    type="button"
-                    className="button-quiet button-icon"
-                    aria-label={`${teamLabel}を上へ`}
-                    disabled={index === 0}
-                    onClick={() => onMove(index, index - 1)}
-                  >
-                    ↑
+                <div className="action-bar">
+                  <button type="button" className="action-icon" aria-label={`${teamLabel}を上へ`} disabled={index === 0} onClick={() => onMove(index, index - 1)}>
+                    <ArrowUp className="icon" size={20} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    className="button-quiet button-icon"
+                    className="action-icon"
                     aria-label={`${teamLabel}を下へ`}
                     disabled={index === teams.length - 1}
                     onClick={() => onMove(index, index + 1)}
                   >
-                    ↓
+                    <ArrowDown className="icon" size={20} aria-hidden="true" />
                   </button>
-                  <span className="row-actions-spacer" />
-                  <button type="button" className="button-quiet" onClick={() => onEdit(team)}>
-                    編集
-                  </button>
-                  <button type="button" className="button-quiet" disabled={isFull} onClick={() => onDuplicate(team)}>
+                  <button type="button" aria-label={`${teamLabel}を複製`} disabled={isFull} onClick={() => onDuplicate(team)}>
+                    <Copy className="icon" size={18} aria-hidden="true" />
                     複製
                   </button>
-                  <button type="button" className="button-quiet" onClick={() => setConfirmingDeleteId(team.id)}>
+                  <button type="button" className="action-danger" aria-label={`${teamLabel}を削除`} onClick={() => setConfirmingDeleteId(team.id)}>
+                    <Trash2 className="icon" size={18} aria-hidden="true" />
                     削除
                   </button>
                 </div>

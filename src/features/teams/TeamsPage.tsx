@@ -4,6 +4,7 @@
 // 個体の編集と違って「保存」ボタンが無いのは、1回の操作が小さく、やり直しも簡単なため。
 
 import { useEffect, useState } from 'react';
+import { Banner } from '../../components/Rows.tsx';
 import type { MasterData } from '../../data/index.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { moveItem, type Team } from '../../domain/team.ts';
@@ -65,12 +66,12 @@ export default function TeamsPage({ data }: Props) {
   return (
     <>
       {errorMessage && (
-        <p className="notice notice-warn" role="alert">
-          {errorMessage}
-        </p>
+        <Banner kind="danger" role="alert">
+          <p>{errorMessage}</p>
+        </Banner>
       )}
       {teams === null ? (
-        !errorMessage && <p className="card empty">読み込み中…</p>
+        !errorMessage && <p className="empty">読み込み中…</p>
       ) : editingTeam ? (
         <TeamEditor
           data={data}

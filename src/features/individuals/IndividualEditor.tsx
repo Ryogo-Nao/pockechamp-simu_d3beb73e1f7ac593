@@ -7,7 +7,7 @@
 import { useId, useState } from 'react';
 import { buildBattler } from '../../calc/battler.ts';
 import PokemonPicker from '../../components/PokemonPicker.tsx';
-import SelectField from '../../components/SelectField.tsx';
+import { Banner, Confirm, Group, RowSelect, ScreenBar } from '../../components/Rows.tsx';
 import TypeChips from '../../components/TypeChips.tsx';
 import type { MasterData, RegulationData } from '../../data/index.ts';
 import {
@@ -27,7 +27,8 @@ import { validateIndividual } from '../../domain/validateIndividual.ts';
 import { gimmickRegistry, usableGimmickIds } from '../../gimmicks/registry.ts';
 import { gimmickEditors } from '../gimmick-ui/gimmickEditors.ts';
 import './IndividualEditor.css';
-import { categoryLabel, itemGroups, natureGroups, powerLabel } from './labels.ts';
+import { itemGroups, moveDetailLabel, natureGroups } from './labels.ts';
+import NatureDisplay from './NatureDisplay.tsx';
 import StatPointsEditor, { type StatColumn } from './StatPointsEditor.tsx';
 
 interface Props {
@@ -62,7 +63,7 @@ export default function IndividualEditor({ data, regulation, initial, isNew, onS
 
   // 上の帯に出す状態の文
   const statusKind = saveError ? 'error' : isDirty ? 'dirty' : 'saved';
-  const statusText = saveError ?? (isDirty ? '未保存' : '保存済み');
+  const statusText = saveError ? '保存できません' : isDirty ? '未保存' : '保存済み';
 
   async function save() {
     setIsSaving(true);
@@ -81,8 +82,10 @@ export default function IndividualEditor({ data, regulation, initial, isNew, onS
 
   function back() {
     // 保存していない変更があるときは、すぐ戻らずに確かめる
-    if (isDirty) setConfirmingBack(true);
-    else onBack();
+    if (isDirty) {
+      setConfirmingBack(true);
+      window.scrollTo(0, 0);
+    } else onBack();
   }
 
   // ----- ここから下は、すべて「いまの個体」から計算している -----
@@ -116,176 +119,140 @@ export default function IndividualEditor({ data, regulation, initial, isNew, onS
   const abilityName = (id: string) => data.abilities.get(id)?.name ?? id;
 
   return (
-    <div className="editor-page">
-      <div className="page-bar">
-        <button type="button" className="button-quiet" onClick={back}>
-          ← 一覧
-        </button>
-        <span className="page-bar-status" aria-live="polite" data-kind={statusKind}>
+    <div className="page">
+      <ScreenBar backLabel="一覧" onBack={back} title={isNew ? '個体の作成' : '個体の編集'}>
+        <span className="screen-bar-status" aria-live="polite" data-kind={statusKind}>
           {statusText}
         </span>
-        <button
-          type="button"
-          className="button-primary"
-          disabled={isSaving || problems.length > 0 || !isDirty}
-          onClick={save}
-        >
+        <button type="button" className="button-primary" disabled={isSaving || problems.length > 0 || !isDirty} onClick={save}>
           {isSaving ? '保存中…' : '保存'}
         </button>
-      </div>
+      </ScreenBar>
 
       {confirmingBack && (
-        <div className="notice notice-warn" role="alertdialog" aria-label="未保存の変更があります">
-          <p>保存していない変更があります。保存せずに一覧へ戻りますか?</p>
-          <div className="notice-actions">
-            <button type="button" className="button-quiet" onClick={() => setConfirmingBack(false)}>
-              編集を続ける
-            </button>
-            <button type="button" className="button-danger" onClick={onBack}>
-              保存せずに戻る
-            </button>
-          </div>
+        <div className="box">
+          <Confirm
+            label="未保存の変更があります"
+            cancelLabel="編集を続ける"
+            confirmLabel="保存せずに戻る"
+            onCancel={() => setConfirmingBack(false)}
+            onConfirm={onBack}
+          >
+            <p>保存していない変更があります。保存せずに一覧へ戻りますか?</p>
+          </Confirm>
         </div>
       )}
 
-    <div className="editor">
-      <div className="editor-column">
-        <section className="card">
-          <h2>{isNew ? '個体の作成' : '個体の編集'}</h2>
+      {saveError && (
+        <Banner kind="danger" role="alert">
+          <p>保存できませんでした: {saveError}</p>
+        </Banner>
+      )}
 
-          <PokemonPicker
-            label="ポケモン"
-            data={data}
-            value={individual.speciesId}
-            onChange={(value) => setIndividual(changeSpecies(individual, value, data))}
-            hint="変えると、技は空欄に、特性は新しいポケモンのものに変わります。"
-          />
-
-          <div className="field">
-            <label className="field-label" htmlFor={nicknameId}>
-              ニックネーム
-            </label>
-            <input
-              id={nicknameId}
-              className="field-control"
-              type="text"
-              maxLength={MAX_NICKNAME_LENGTH}
-              placeholder={species.name}
-              value={individual.nickname}
-              onChange={(event) => setIndividual(changeNickname(individual, event.target.value))}
-            />
-          </div>
-
-          <SelectField
-            label="性格"
-            value={individual.natureId}
-            groups={natureGroups(data)}
-            onChange={(value) => setIndividual(changeNature(individual, value, data))}
-          />
-
-          <SelectField
-            label="特性"
-            value={individual.abilityId}
-            options={species.abilities.map((id) => ({ value: id, label: abilityName(id) }))}
-            onChange={(value) => setIndividual(changeAbility(individual, value, data))}
-          />
-
-          <SelectField
-            label="持ち物"
-            value={individual.itemId ?? ''}
-            options={[{ value: '', label: 'なし' }]}
-            groups={itemGroups(selectableItems(species, data))}
-            onChange={(value) => setIndividual(changeItem(individual, value === '' ? null : value, data))}
-          />
-
-          {/* 使えるギミックの設定欄だけを並べる。どのギミックかは、この画面は知らない */}
-          {gimmickIds.map((id) => {
-            const GimmickEditor = gimmickEditors[id];
-            return (
-              <GimmickEditor key={id} individual={individual} species={species} data={data} onChange={setIndividual} />
-            );
-          })}
-        </section>
-
-        <section className="card">
-          <h2>技</h2>
-          {individual.moveIds.map((moveId, slotIndex) => {
-            const move = moveId === null ? undefined : data.moves.get(moveId);
-            return (
-              <div className="move-slot" key={slotIndex}>
-                {/* 選ぶときは技の名前だけを並べる */}
-                <SelectField
-                  label={`技${slotIndex + 1}`}
-                  value={moveId ?? ''}
-                  options={[
-                    { value: '', label: 'なし' },
-                    ...selectableMoves(individual, slotIndex, data).map((candidate) => ({
-                      value: candidate.id,
-                      label: candidate.name,
-                    })),
-                  ]}
-                  onChange={(value) =>
-                    setIndividual(changeMove(individual, slotIndex, value === '' ? null : value, data))
-                  }
-                />
-                {/* 選んだ技のタイプ・分類・威力を、欄の下に表示する */}
-                {move && (
-                  <p className="move-detail">
-                    <TypeChips typeIds={[move.type]} data={data} />
-                    <span>{categoryLabel(move)}</span>
-                    <span>
-                      威力 <strong>{powerLabel(move)}</strong>
-                    </span>
-                  </p>
-                )}
-              </div>
-            );
-          })}
-          <p className="field-hint">
-            {species.name}が覚える技({species.learnset.length}個)だけが選べます。同じ技は2つ選べません。
-          </p>
-        </section>
-      </div>
-
-      <div className="editor-column">
-        <section className="card">
-          <h2>{individual.nickname || species.name}</h2>
-          <div className="form-summary">
-            {[{ label: 'ふだんの姿', battler: normal }, ...variants].map(({ label, battler }) => (
-              <dl className="form-summary-item" key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <span className="form-name">{battler.form.name}</span>
-                  <TypeChips typeIds={battler.form.types} data={data} />
-                  <span className="form-ability">特性: {abilityName(battler.form.abilityId)}</span>
-                </dd>
-              </dl>
+      {/* 入力チェック。問題があるあいだは保存できない */}
+      {problems.length === 0 ? (
+        <Banner kind="ok">
+          <p>入力に問題はありません</p>
+        </Banner>
+      ) : (
+        <Banner kind="warn">
+          <p>直すと保存できます</p>
+          <ul>
+            {problems.map((problem) => (
+              <li key={problem.message}>{problem.message}</li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </Banner>
+      )}
 
-        <StatPointsEditor
-          statPoints={individual.statPoints}
-          nature={nature}
-          columns={statColumns}
-          onChange={(statPoints) => setIndividual({ ...individual, statPoints })}
+      <Group note="ポケモンを変えると、技は空欄に、特性は新しいポケモンのものに変わります。">
+        <PokemonPicker data={data} value={individual.speciesId} onChange={(value) => setIndividual(changeSpecies(individual, value, data))} />
+        <div className="row">
+          <label className="row-label" htmlFor={nicknameId}>
+            ニックネーム
+          </label>
+          <input
+            id={nicknameId}
+            className="row-input"
+            type="text"
+            maxLength={MAX_NICKNAME_LENGTH}
+            placeholder={species.name}
+            value={individual.nickname}
+            onChange={(event) => setIndividual(changeNickname(individual, event.target.value))}
+          />
+        </div>
+      </Group>
+
+      <Group title="基本">
+        <RowSelect
+          label="性格"
+          value={individual.natureId}
+          groups={natureGroups(data)}
+          display={<NatureDisplay nature={data.natures.get(individual.natureId)} />}
+          onChange={(value) => setIndividual(changeNature(individual, value, data))}
         />
+        <RowSelect
+          label="特性"
+          value={individual.abilityId}
+          options={species.abilities.map((id) => ({ value: id, label: abilityName(id) }))}
+          onChange={(value) => setIndividual(changeAbility(individual, value, data))}
+        />
+        <RowSelect
+          label="持ち物"
+          value={individual.itemId ?? ''}
+          options={[{ value: '', label: 'なし' }]}
+          groups={itemGroups(selectableItems(species, data))}
+          onChange={(value) => setIndividual(changeItem(individual, value === '' ? null : value, data))}
+        />
+        {/* 使えるギミックの設定欄だけを並べる。どのギミックかは、この画面は知らない */}
+        {gimmickIds.map((id) => {
+          const GimmickEditor = gimmickEditors[id];
+          return <GimmickEditor key={id} individual={individual} species={species} data={data} onChange={setIndividual} />;
+        })}
+      </Group>
 
-        <section className="card">
-          <h2>入力チェック</h2>
-          {problems.length === 0 ? (
-            <p className="check-ok">問題ありません</p>
-          ) : (
-            <ul className="check-problems">
-              {problems.map((problem) => (
-                <li key={problem.message}>{problem.message}</li>
-              ))}
-            </ul>
-          )}
-          <p className="field-hint">問題があるあいだは保存できません。</p>
-        </section>
-      </div>
-    </div>
+      <Group title="技" note={`${species.name}が覚える技(${species.learnset.length}個)だけが選べます。同じ技は2つ選べません。`}>
+        {individual.moveIds.map((moveId, slotIndex) => {
+          const move = moveId === null ? undefined : data.moves.get(moveId);
+          return (
+            <RowSelect
+              key={slotIndex}
+              leading={<span className="row-number">{slotIndex + 1}</span>}
+              label={<span className={move ? 'move-name' : 'move-name is-empty'}>{move?.name ?? 'なし'}</span>}
+              ariaLabel={`技${slotIndex + 1}`}
+              display={move ? <span className="move-detail">{moveDetailLabel(move, data)}</span> : ''}
+              value={moveId ?? ''}
+              options={[
+                { value: '', label: 'なし' },
+                ...selectableMoves(individual, slotIndex, data).map((candidate) => ({ value: candidate.id, label: candidate.name })),
+              ]}
+              onChange={(value) => setIndividual(changeMove(individual, slotIndex, value === '' ? null : value, data))}
+            />
+          );
+        })}
+      </Group>
+
+      <Group title="姿">
+        {[{ label: 'ふだん', battler: normal }, ...variants].map(({ label, battler }) => (
+          <div className="row" key={label}>
+            <span className="form-label">{label}</span>
+            <div className="row-main">
+              <span className="form-name">{battler.form.name}</span>
+              <span className="form-sub">
+                <TypeChips typeIds={battler.form.types} data={data} />
+                <span className="row-sub">特性 {abilityName(battler.form.abilityId)}</span>
+              </span>
+            </div>
+          </div>
+        ))}
+      </Group>
+
+      <StatPointsEditor
+        statPoints={individual.statPoints}
+        nature={nature}
+        columns={statColumns}
+        onChange={(statPoints) => setIndividual({ ...individual, statPoints })}
+      />
     </div>
   );
 }

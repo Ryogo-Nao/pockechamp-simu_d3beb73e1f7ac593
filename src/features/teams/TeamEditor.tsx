@@ -4,7 +4,9 @@
 // メンバーの決まり(最大6体、同じ個体は1回だけ)は domain/team.ts にある。
 
 import { useId, useState } from 'react';
+import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import IndividualSummary from '../../components/IndividualSummary.tsx';
+import { Banner, Group, ScreenBar, SearchBox } from '../../components/Rows.tsx';
 import type { MasterData } from '../../data/index.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { MAX_TEAM_MEMBERS } from '../../domain/limits.ts';
@@ -34,7 +36,6 @@ export default function TeamEditor({ data, team, individuals, onChange, onBack }
   const [nameDraft, setNameDraft] = useState(team.name);
   const [query, setQuery] = useState('');
   const nameId = useId();
-  const searchId = useId();
 
   const individualById = new Map(individuals.map((individual) => [individual.id, individual]));
   const full = isTeamFull(team);
@@ -59,27 +60,24 @@ export default function TeamEditor({ data, team, individuals, onChange, onBack }
   }
 
   return (
-    <div className="editor-page">
-      <div className="page-bar">
-        <button type="button" className="button-quiet" onClick={onBack}>
-          ← 一覧
-        </button>
-        <span className="page-bar-title">{team.name || '(名前なし)'}</span>
-        <span className="page-bar-status">
+    <div className="page">
+      <ScreenBar backLabel="一覧" onBack={onBack} title={team.name || '(名前なし)'}>
+        <span className="screen-bar-status">
           {team.memberIds.length} / {MAX_TEAM_MEMBERS}
         </span>
-      </div>
+      </ScreenBar>
 
-      <section className="card">
-        <div className="field">
-          <label className="field-label" htmlFor={nameId}>
+      <Group note="変更はすぐに保存されます。">
+        <div className="row">
+          <label className="row-label" htmlFor={nameId}>
             チーム名
           </label>
           <input
             id={nameId}
-            className="field-control"
+            className="row-input"
             type="text"
             maxLength={MAX_TEAM_NAME_LENGTH}
+            placeholder="名前なし"
             value={nameDraft}
             onChange={(event) => setNameDraft(event.target.value)}
             onBlur={commitName}
@@ -88,109 +86,99 @@ export default function TeamEditor({ data, team, individuals, onChange, onBack }
             }}
           />
         </div>
-        <p className="field-hint">変更はすぐに保存されます。</p>
-      </section>
+      </Group>
 
-      <section className="card">
-        <div className="card-heading">
-          <h2>
+      <Group
+        title={
+          <>
             メンバー{' '}
             <span className="count">
               {team.memberIds.length} / {MAX_TEAM_MEMBERS}
             </span>
-          </h2>
-        </div>
+          </>
+        }
+      >
         {team.memberIds.length === 0 && <p className="empty">まだメンバーがいません。下の一覧から追加してください。</p>}
-        <ol className="plain-list member-list">
-          {team.memberIds.map((id, index) => {
-            const individual = individualById.get(id);
-            const label = individual ? displayName(individual) : '削除された個体';
-            return (
-              <li key={id} className="member-row">
-                <span className="member-number">{index + 1}</span>
-                <div className="member-body">
-                  {individual ? (
-                    <IndividualSummary individual={individual} data={data} compact />
-                  ) : (
-                    <p className="notice notice-warn">この個体は見つかりません。外してください。</p>
-                  )}
-                  <div className="row-actions">
-                    <button
-                      type="button"
-                      className="button-quiet button-icon"
-                      aria-label={`${label}を上へ`}
-                      disabled={index === 0}
-                      onClick={() => onChange(moveMember(team, index, index - 1))}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="button-quiet button-icon"
-                      aria-label={`${label}を下へ`}
-                      disabled={index === team.memberIds.length - 1}
-                      onClick={() => onChange(moveMember(team, index, index + 1))}
-                    >
-                      ↓
-                    </button>
-                    <span className="row-actions-spacer" />
-                    <button
-                      type="button"
-                      className="button-quiet"
-                      aria-label={`${label}を外す`}
-                      onClick={() => onChange(removeMember(team, id))}
-                    >
-                      外す
-                    </button>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+        {team.memberIds.map((id, index) => {
+          const individual = individualById.get(id);
+          const label = individual ? displayName(individual) : '削除された個体';
+          return (
+            <div key={id} className="row member-row">
+              <span className="member-number">{index + 1}</span>
+              <div className="row-main">
+                {individual ? (
+                  <IndividualSummary individual={individual} data={data} compact />
+                ) : (
+                  <span className="summary-sub summary-missing">この個体は見つかりません。外してください。</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="soft-button is-icon"
+                aria-label={`${label}を上へ`}
+                disabled={index === 0}
+                onClick={() => onChange(moveMember(team, index, index - 1))}
+              >
+                <ArrowUp className="icon" size={20} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="soft-button is-icon"
+                aria-label={`${label}を下へ`}
+                disabled={index === team.memberIds.length - 1}
+                onClick={() => onChange(moveMember(team, index, index + 1))}
+              >
+                <ArrowDown className="icon" size={20} aria-hidden="true" />
+              </button>
+              <button type="button" className="danger-icon-button" aria-label={`${label}を外す`} title="外す" onClick={() => onChange(removeMember(team, id))}>
+                <X className="icon" size={22} strokeWidth={2.25} aria-hidden="true" />
+              </button>
+            </div>
+          );
+        })}
+      </Group>
 
-      <section className="card">
-        <h2>メンバーを追加</h2>
+      <section className="group">
+        <div className="group-head">
+          <h2 className="group-title">メンバーを追加</h2>
+        </div>
         {full && (
-          <p className="notice notice-warn">
-            1チームは{MAX_TEAM_MEMBERS}体までです。追加するには、先にメンバーを外してください。
-          </p>
+          <Banner kind="warn">
+            <p>1チームは{MAX_TEAM_MEMBERS}体までです。追加するには、先にメンバーを外してください。</p>
+          </Banner>
         )}
         {individuals.length === 0 ? (
-          <p className="empty">保存した個体がありません。先に「個体」の画面で個体を作って保存してください。</p>
+          <div className="box">
+            <p className="empty">保存した個体がありません。先に「個体」の画面で個体を作って保存してください。</p>
+          </div>
         ) : (
           <>
-            <input
-              id={searchId}
-              className="field-control"
-              type="search"
-              placeholder="名前で探す"
-              aria-label="名前で探す"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {candidates.length === 0 && (
-              <p className="empty">
-                {keyword === '' ? '追加できる個体はありません(すべてこのチームに入っています)。' : `「${keyword}」に合う個体はありません。`}
-              </p>
-            )}
-            <ul className="plain-list candidate-list">
+            <SearchBox value={query} onChange={setQuery} />
+            <div className="box">
+              {candidates.length === 0 && (
+                <p className="empty">
+                  {keyword === '' ? '追加できる個体はありません(すべてこのチームに入っています)。' : `「${keyword}」に合う個体はありません。`}
+                </p>
+              )}
               {candidates.map((individual) => (
-                <li key={individual.id} className="candidate-row">
-                  <IndividualSummary individual={individual} data={data} compact />
+                <div key={individual.id} className="row">
+                  <div className="row-main">
+                    <IndividualSummary individual={individual} data={data} compact />
+                  </div>
                   <button
                     type="button"
-                    className="button-quiet"
+                    className="soft-button"
                     aria-label={`${displayName(individual)}を追加`}
                     disabled={full}
                     onClick={() => onChange(addMember(team, individual.id))}
                   >
+                    <Plus className="icon" size={18} strokeWidth={2.5} aria-hidden="true" />
                     追加
                   </button>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
+            <p className="group-note">保存した個体のうち、このチームに入っていないものが並びます。</p>
           </>
         )}
       </section>

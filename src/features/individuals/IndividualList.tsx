@@ -1,7 +1,10 @@
 // 保存した個体の一覧。
+// 1体ずつ白い箱に入れる。箱の上の部分を押すと編集画面が開き、下の端に「複製」「削除」が並ぶ。
 
 import { useState } from 'react';
+import { Copy, Plus, Trash2 } from 'lucide-react';
 import IndividualSummary from '../../components/IndividualSummary.tsx';
+import { Banner, Chevron, Confirm, SearchBox } from '../../components/Rows.tsx';
 import type { MasterData } from '../../data/index.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { MAX_INDIVIDUALS } from '../../domain/limits.ts';
@@ -33,89 +36,77 @@ export default function IndividualList({ data, individuals, teams, onCreate, onE
   );
 
   return (
-    <div className="list-page">
-      <section className="card">
-        <div className="card-heading">
-          <h2>
-            個体 <span className="count">{individuals.length} / {MAX_INDIVIDUALS}</span>
-          </h2>
-          <button type="button" className="button-primary" disabled={isFull} onClick={onCreate}>
-            + 新しく作る
-          </button>
-        </div>
-        {isFull && (
-          <p className="notice notice-warn">
-            個体は{MAX_INDIVIDUALS}体まで保存できます。新しく作るには、使わない個体を削除してください。
-          </p>
-        )}
-        {individuals.length > 0 && (
-          <input
-            id="individual-search"
-            className="field-control"
-            type="search"
-            placeholder="名前で探す"
-            aria-label="名前で探す"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        )}
-      </section>
+    <div className="page">
+      <div className="page-head">
+        <h2 className="page-title">個体</h2>
+        <span className="count">
+          {individuals.length} / {MAX_INDIVIDUALS}
+        </span>
+        <button type="button" className="button-primary" disabled={isFull} onClick={onCreate}>
+          <Plus className="icon" size={20} strokeWidth={2.5} aria-hidden="true" />
+          新しく作る
+        </button>
+      </div>
+
+      {isFull && (
+        <Banner kind="warn">
+          <p>個体は{MAX_INDIVIDUALS}体まで保存できます。新しく作るには、使わない個体を削除してください。</p>
+        </Banner>
+      )}
+
+      {individuals.length > 0 && <SearchBox value={query} onChange={setQuery} />}
 
       {individuals.length === 0 && (
-        <section className="card empty">
-          <p>まだ個体がありません。「+ 新しく作る」から作成して保存すると、ここに並びます。</p>
-        </section>
+        <div className="box">
+          <p className="empty">まだ個体がありません。「新しく作る」から作成して保存すると、ここに並びます。</p>
+        </div>
       )}
       {individuals.length > 0 && visible.length === 0 && (
-        <section className="card empty">
-          <p>「{keyword}」に合う個体はありません。</p>
-        </section>
+        <div className="box">
+          <p className="empty">「{keyword}」に合う個体はありません。</p>
+        </div>
       )}
 
-      <ul className="individual-list">
+      <ul className="plain-list card-list">
         {visible.map((individual) => {
           const species = data.pokemon.get(individual.speciesId);
           const memberOf = teamsContaining(teams, individual.id);
+          const teamNames = memberOf.map((team) => team.name || '(名前なし)').join('、');
+          const name = individual.nickname || speciesName(individual);
           return (
-            <li key={individual.id} className="card individual-card">
-              <IndividualSummary individual={individual} data={data} />
-              {memberOf.length > 0 && (
-                <p className="summary-sub">チーム: {memberOf.map((team) => team.name || '(名前なし)').join('、')}</p>
-              )}
+            <li key={individual.id} className="box">
+              <button
+                type="button"
+                className="card-main"
+                aria-label={`${name}を編集`}
+                disabled={!species}
+                onClick={() => onEdit(individual)}
+              >
+                <IndividualSummary individual={individual} data={data} trailing={species && <Chevron />} />
+                {memberOf.length > 0 && <p className="summary-sub">チーム: {teamNames}</p>}
+              </button>
 
               {confirmingDeleteId === individual.id ? (
-                <div className="notice notice-warn" role="alertdialog" aria-label="削除の確認">
+                <Confirm
+                  label="削除の確認"
+                  confirmLabel="削除する"
+                  onCancel={() => setConfirmingDeleteId(null)}
+                  onConfirm={() => {
+                    setConfirmingDeleteId(null);
+                    onDelete(individual);
+                  }}
+                >
                   <p>この個体を削除しますか? 元に戻せません。</p>
-                  {memberOf.length > 0 && (
-                    <p>
-                      次のチームからも外れます: {memberOf.map((team) => team.name || '(名前なし)').join('、')}
-                    </p>
-                  )}
-                  <div className="notice-actions">
-                    <button type="button" className="button-quiet" onClick={() => setConfirmingDeleteId(null)}>
-                      やめる
-                    </button>
-                    <button
-                      type="button"
-                      className="button-danger"
-                      onClick={() => {
-                        setConfirmingDeleteId(null);
-                        onDelete(individual);
-                      }}
-                    >
-                      削除する
-                    </button>
-                  </div>
-                </div>
+                  {memberOf.length > 0 && <p>次のチームからも外れます: {teamNames}</p>}
+                </Confirm>
               ) : (
-                <div className="individual-actions">
-                  <button type="button" className="button-quiet" disabled={!species} onClick={() => onEdit(individual)}>
-                    編集
-                  </button>
-                  <button type="button" className="button-quiet" disabled={isFull} onClick={() => onDuplicate(individual)}>
+                <div className="action-bar">
+                  <button type="button" disabled={isFull} aria-label={`${name}を複製`} onClick={() => onDuplicate(individual)}>
+                    <Copy className="icon" size={18} aria-hidden="true" />
                     複製
                   </button>
-                  <button type="button" className="button-quiet" onClick={() => setConfirmingDeleteId(individual.id)}>
+                  <button type="button" className="action-danger" aria-label={`${name}を削除`} onClick={() => setConfirmingDeleteId(individual.id)}>
+                    <Trash2 className="icon" size={18} aria-hidden="true" />
                     削除
                   </button>
                 </div>
