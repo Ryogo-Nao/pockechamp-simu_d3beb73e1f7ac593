@@ -137,6 +137,7 @@ export default function CombatantPanel({ role, id, data, regulation, side, battl
           value={individual.speciesId}
           onChange={(speciesId) => setIndividual(changeSpecies(individual, speciesId, data))}
           displayName={battler.form.name}
+          iconFormId={battler.form.id}
           sub={
             <>
               {/* タイプの表示をタップすると、タイプを変える欄が開く */}

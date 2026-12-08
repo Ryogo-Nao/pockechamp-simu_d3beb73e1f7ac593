@@ -8,6 +8,7 @@ import { useId, useState } from 'react';
 import { buildBattler } from '../../calc/battler.ts';
 import PokemonPicker from '../../components/PokemonPicker.tsx';
 import { Banner, Confirm, Group, RowSelect, ScreenBar } from '../../components/Rows.tsx';
+import PokeIcon from '../../components/PokeIcon.tsx';
 import TypeChips from '../../components/TypeChips.tsx';
 import type { MasterData, RegulationData } from '../../data/index.ts';
 import {
@@ -237,7 +238,10 @@ export default function IndividualEditor({ data, regulation, initial, isNew, onS
           <div className="row" key={label}>
             <span className="form-label">{label}</span>
             <div className="row-main">
-              <span className="form-name">{battler.form.name}</span>
+              <span className="form-name with-icon">
+                <PokeIcon formId={battler.form.id} />
+                {battler.form.name}
+              </span>
               <span className="form-sub">
                 <TypeChips typeIds={battler.form.types} data={data} />
                 <span className="row-sub">特性 {abilityName(battler.form.abilityId)}</span>

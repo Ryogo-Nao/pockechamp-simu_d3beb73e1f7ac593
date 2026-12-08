@@ -50,6 +50,15 @@ npm run dev       # 開発用のサーバーを起動する
 | `npm run data:build` | 公開データから `src/data/*.json` を作り直す | ポケモンを足すとき |
 | `VITE_CROSS_CHECK=full npm test` | ダメージ計算を、手本とすべての組み合わせで突き合わせる(3分ほど) | 計算のルールを変えたあと、ポケモンを足したあと |
 
+## ポケモンのアイコン
+
+各ポケモンの横に、Pokémon Showdown の一覧用アイコン(40×30 ピクセル)を出しています。
+
+- 元のファイル: `assets/showdown-icons/`(1枚にまとめた画像 `pokemonicons-sheet.png` と、位置の対応表 `icon-map.json`)
+- アプリが使うファイル: `public/pokemon-icons.png` と `src/data/pokemon-icons.json`。`npm run icons:build` で作る
+- ポケモンを足したら `npm run icons:build` を実行する。アイコンが無い姿があれば `npm test` で分かる
+- 画像の権利は株式会社ポケモンにあり、利用の許可は得ていません(`THIRD_PARTY_NOTICES.md`)
+
 ## データを更新する
 
 いまは、チャンピオンズで使えるポケモンがすべて入っています(`scripts/data-config.json` の `pokemon` が `"all"`)。

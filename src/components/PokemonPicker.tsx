@@ -8,6 +8,7 @@ import { Check } from 'lucide-react';
 import type { MasterData } from '../data/index.ts';
 import { STAT_KEYS } from '../domain/stats.ts';
 import { Chevron, ScreenBar, SearchBox } from './Rows.tsx';
+import PokeIcon from './PokeIcon.tsx';
 import TypeChips from './TypeChips.tsx';
 
 interface Props {
@@ -21,12 +22,14 @@ interface Props {
   sub?: ReactNode;
   /** 行の名前の代わりに出す名前(メガシンカ後の姿など) */
   displayName?: string;
+  /** 行に出すアイコンの姿の ID(メガシンカ後の姿など)。省略すると、選んでいるポケモンのアイコン */
+  iconFormId?: string;
 }
 
 /** ひらがなをカタカナにそろえる(「がぶ」でも「ガブ」でも探せるようにするため) */
 const toKatakana = (text: string) => text.replace(/[ぁ-ゖ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
 
-export default function PokemonPicker({ data, value, onChange, label = 'ポケモン', sub, displayName }: Props) {
+export default function PokemonPicker({ data, value, onChange, label = 'ポケモン', sub, displayName, iconFormId }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const species = data.pokemon.get(value);
   const baseText = species ? `種族値 ${STAT_KEYS.map((key) => species.baseStats[key]).join('-')}` : '';
@@ -38,7 +41,10 @@ export default function PokemonPicker({ data, value, onChange, label = 'ポケ�
         <span className="pokemon-row-label">{label}</span>
         <div className="row-main">
           <span className="pokemon-row-name">
-            <span className="summary-name">{displayName ?? species?.name ?? '未選択'}</span>
+            <span className="summary-name with-icon">
+              {species && <PokeIcon formId={iconFormId ?? species.id} />}
+              {displayName ?? species?.name ?? '未選択'}
+            </span>
             <Chevron />
           </span>
           {sub ?? (
@@ -112,7 +118,10 @@ function PokemonSheet({ data, value, title, onClose, onPick }: { data: MasterDat
                 onClick={() => onPick(species.id)}
               >
                 <span className="row-main">
-                  <span className="row-label">{species.name}</span>
+                  <span className="row-label with-icon">
+                    <PokeIcon formId={species.id} />
+                    {species.name}
+                  </span>
                   <TypeChips typeIds={species.types} data={data} />
                 </span>
                 {species.id === value && <Check className="icon sheet-option-check" size={20} aria-hidden="true" />}

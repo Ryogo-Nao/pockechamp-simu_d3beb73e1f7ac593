@@ -34,6 +34,7 @@ export interface Battler {
 /** ギミックを発動していないときの姿 */
 function baseForm(individual: Individual, species: PokemonData): BattleForm {
   return {
+    id: species.id,
     name: species.name,
     baseStats: species.baseStats,
     types: species.types,

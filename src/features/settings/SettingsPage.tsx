@@ -310,6 +310,11 @@ function SourcesView({ onBack }: { onBack: () => void }) {
           {row('取得した版', <span className="source-commit">{source.commit.slice(0, 10)}</span>)}
         </Group>
       ))}
+      <Group title="ポケモンのアイコン(Pokémon Showdown)">
+        {row('使っているもの', '一覧用アイコン(pokemonicons-sheet.png)')}
+        {row('権利', '画像の権利は株式会社ポケモンにあります。利用の許可は得ていません')}
+        {row('取得した日', '2026-12-08')}
+      </Group>
       <p className="group-note">
         ポケモン {sourcesJson.counts.pokemon}体、技 {sourcesJson.counts.moves}個、特性 {sourcesJson.counts.abilities}個、持ち物{' '}
         {sourcesJson.counts.items}個({sourcesJson.generatedOn} に作成)。有志が管理する非公式のデータです。

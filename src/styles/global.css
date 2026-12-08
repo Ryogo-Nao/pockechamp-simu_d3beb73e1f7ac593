@@ -1237,3 +1237,29 @@ label.row {
   font-size: var(--fs-sub);
   white-space: nowrap;
 }
+
+/* ----- ポケモンの一覧用アイコン(src/components/PokeIcon.tsx) ----- */
+
+.poke-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  /* ドット絵を拡大しても、ぼやけないようにする */
+  image-rendering: pixelated;
+}
+
+/* アイコンと名前を横に並べる。アイコンは文字より背が高いので、上下の中央でそろえる */
+.with-icon,
+.result-matchup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* アイコンの絵は枠の下寄りに描かれているので、少し上げて文字の中央にそろえる */
+.with-icon > .poke-icon,
+.result-matchup > .poke-icon {
+  margin-block: -6px -2px;
+}

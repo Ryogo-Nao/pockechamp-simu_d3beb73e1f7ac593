@@ -8,6 +8,7 @@ import type { MasterData } from '../../data/index.ts';
 import type { Individual } from '../../domain/individual.ts';
 import { MAX_TEAMS, MAX_TEAM_MEMBERS } from '../../domain/limits.ts';
 import type { Team } from '../../domain/team.ts';
+import PokeIcon from '../../components/PokeIcon.tsx';
 
 interface Props {
   data: MasterData;
@@ -26,6 +27,8 @@ export default function TeamList({ data, teams, individuals, onCreate, onEdit, o
   const isFull = teams.length >= MAX_TEAMS;
 
   // 個体の id から名前を引くための表
+  // 個体の id から、ポケモンの ID を引くための表(アイコンを出すのに使う)
+  const speciesIdById = new Map(individuals.map((individual) => [individual.id, individual.speciesId]));
   const nameById = new Map(
     individuals.map((individual) => [
       individual.id,
@@ -63,6 +66,7 @@ export default function TeamList({ data, teams, individuals, onCreate, onEdit, o
           const memberNames = team.memberIds.map((id) => nameById.get(id) ?? '(削除された個体)');
           // 6枠ぶん並べる。空いている枠は「空き」と出す
           const slots = Array.from({ length: MAX_TEAM_MEMBERS }, (_, slot) => memberNames[slot] ?? null);
+          const speciesIdAt = (slot: number) => speciesIdById.get(team.memberIds.at(slot) ?? '');
           const teamLabel = team.name || '(名前なし)';
           return (
             <li key={team.id} className="box">
@@ -80,7 +84,8 @@ export default function TeamList({ data, teams, individuals, onCreate, onEdit, o
                   <span className="team-members" aria-label={`メンバー: ${memberNames.join('、')}`}>
                     {slots.map((name, slot) => (
                       <span key={slot} className={name ? 'team-member' : 'team-member is-empty'} aria-hidden="true">
-                        {name ?? '空き'}
+                        {speciesIdAt(slot) && <PokeIcon formId={speciesIdAt(slot)!} />}
+                        <span className="team-member-name">{name ?? '空き'}</span>
                       </span>
                     ))}
                   </span>

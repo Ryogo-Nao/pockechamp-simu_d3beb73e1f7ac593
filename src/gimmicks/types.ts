@@ -12,6 +12,8 @@ import type { StatTable } from '../domain/stats.ts';
 
 /** ギミックが変化させる対象。戦闘中の「姿」 */
 export interface BattleForm {
+  /** 姿の ID(例: "garchomp"、"garchompmega")。アイコンを引くのに使う */
+  id: string;
   /** 姿の名前(例: "ガブリアス"、"メガガブリアス") */
   name: string;
   /** 種族値 */

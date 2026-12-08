@@ -63,6 +63,17 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ---
 
+## Pokémon Showdown の一覧用アイコン(ポケモンの絵)
+
+- 取得元: https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png?v22(2026-12-08 に取得)
+- 置き場所: `assets/showdown-icons/`(元のファイル)、`public/pokemon-icons.png`(公開するファイル)
+- 使っているもの: 各ポケモンの横に出す、40×30 ピクセルのアイコン
+- 権利: 画像の権利は株式会社ポケモンにあります。Pokémon Showdown のページに画像の利用条件の記載は無く、
+  Pokémon Showdown のプログラムのライセンス(MIT / AGPLv3)は画像には及びません。
+  このアプリは権利者の許可を得ていません。個人の学習用の非公式ツールとして使っています
+
+---
+
 ## Lucide (アイコン)
 
 - https://lucide.dev / https://github.com/lucide-icons/lucide

@@ -25,6 +25,7 @@ import type { Individual } from '../../domain/individual.ts';
 import { usableGimmickIds } from '../../gimmicks/registry.ts';
 import { listIndividuals } from '../../storage/individuals.ts';
 import { moveDetailLabel, powerLabel } from '../individuals/labels.ts';
+import PokeIcon from '../../components/PokeIcon.tsx';
 import CombatantPanel from './CombatantPanel.tsx';
 import './damage.css';
 import type { DamageState, SideState } from './state.ts';
@@ -423,8 +424,13 @@ export default function DamagePage({ data, regulation, state, onChange }: Props)
             </div>
             <details className="result-details">
               <summary>
-                {move.name}
-                {hitCount > 1 ? `(${hitCount}回)` : ''} → {defenderCombatant.battler.form.name} の内訳
+                <span className="result-matchup">
+                  <PokeIcon formId={attackerCombatant.battler.form.id} />
+                  {move.name}
+                  {hitCount > 1 ? `(${hitCount}回)` : ''} →
+                  <PokeIcon formId={defenderCombatant.battler.form.id} />
+                  {defenderCombatant.battler.form.name} の内訳
+                </span>
               </summary>
               <div className="result-body">
                 {first.effectiveness !== 1 && <p>タイプ相性: × {first.effectiveness}</p>}

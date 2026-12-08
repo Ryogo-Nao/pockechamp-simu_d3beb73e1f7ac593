@@ -6,6 +6,7 @@ import { buildBattler } from '../calc/battler.ts';
 import type { MasterData } from '../data/index.ts';
 import type { Individual } from '../domain/individual.ts';
 import { STAT_KEYS } from '../domain/stats.ts';
+import PokeIcon from './PokeIcon.tsx';
 import TypeChips from './TypeChips.tsx';
 
 interface Props {
@@ -41,7 +42,10 @@ export default function IndividualSummary({ individual, data, compact = false, t
     const typeNames = species.types.map((id) => data.types.get(id)?.name ?? id).join('・');
     return (
       <div className="summary summary-compact">
-        <span className="summary-name">{individual.nickname || speciesName}</span>
+        <span className="summary-name with-icon">
+          <PokeIcon formId={species.id} />
+          {individual.nickname || speciesName}
+        </span>
         <span className="summary-sub summary-line">
           {individual.nickname ? `${speciesName} / ` : ''}
           {typeNames}
@@ -62,7 +66,10 @@ export default function IndividualSummary({ individual, data, compact = false, t
   return (
     <div className="summary">
       <div className="summary-head">
-        <span className="summary-name">{individual.nickname || speciesName}</span>
+        <span className="summary-name with-icon">
+          <PokeIcon formId={species.id} />
+          {individual.nickname || speciesName}
+        </span>
         {individual.nickname && <span className="summary-sub">{speciesName}</span>}
         <TypeChips typeIds={species.types} data={data} />
         {trailing}

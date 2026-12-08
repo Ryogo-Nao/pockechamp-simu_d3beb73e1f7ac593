@@ -34,6 +34,7 @@ export const mega: Gimmick<MegaConfig> = {
     const megaForm = context.species.megaForms.find((candidate) => candidate.id === config.formId);
     if (!megaForm) return form; // データに無い姿が指定されていたら、何も変えない
     return {
+      id: megaForm.id,
       name: megaForm.name,
       baseStats: megaForm.baseStats, // 種族値を差し替える
       types: megaForm.types, // タイプを差し替える

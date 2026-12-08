@@ -3,17 +3,32 @@
 /* 一覧の箱: メンバーの名前を3列に並べる */
 .team-members {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* アイコンのぶん横幅を使うので、1行に2体ずつ並べる(3体だと名前が途中で切れる) */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 12px;
   margin-top: 4px;
 }
 
 .team-member {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
   font-size: var(--fs-compact);
   color: var(--muted);
+}
+
+/* 名前が長いときは「…」で切る */
+.team-member-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* アイコンの絵は枠の下寄りに描かれているので、少し上げる */
+.team-member > .poke-icon {
+  margin-block: -6px -2px;
 }
 
 .team-member.is-empty {

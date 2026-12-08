@@ -25,6 +25,7 @@ function serviceWorker(): Plugin {
         './icons/apple-touch-icon.png',
         './icons/icon-192.png',
         './icons/icon-512.png',
+        './pokemon-icons.png', // ポケモンのアイコン(通信なしでも出るように保存しておく)
         ...built,
       ]
       const template = readFileSync(new URL('./src/sw-template.js', import.meta.url), 'utf8')
